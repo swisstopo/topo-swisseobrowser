@@ -635,6 +635,16 @@ The swissEO Browser therefore always uses the physical reflectance.
     independent rasterio computation (720,000 cells; mean, σ, minimum and maximum equal, median and percentiles within
     ±0.00025). The vegetation mask grids are kept (the last 24), so a series reads each mask once instead of once per
     date. The VHI season layers keep their season curve on the coarse grid.
+    The date axis is labelled with years, months or days, by the span. When the range covers more than one calendar
+    year, *Display* switches between *Continuous* and *By year* ([#71](https://github.com/swisstopo/topo-swisseobrowser/issues/71)):
+    one line per calendar year on a month-day axis (29 February between 28 February and 1 March), the year of the end
+    of the range thick and blue (no ± σ band, which only the continuous display has), the other years grey, the min and
+    max year orange and green. These
+    are the years with the lowest and highest mean of their valid dates from 1 January to the month-day of the last date
+    of the reference year, among the years that the range covers from 1 January and that have at least 5 valid dates in
+    that period (fewer when no year has 5, as for the products with three maps a year); a line breaks where a year has
+    no valid date for more than 45 days (the continuous display joins it). Switching redraws what has been read, also
+    after Stop.
   - *Spectral explorer*: mean surface reflectance of all 12 bands (± σ), with CSV download.
 - **Image download**: three tabs as in the Copernicus Browser:
   - *Basic*: the current view as PNG or JPG, with captions (datasource, date, scale bar) and an optional

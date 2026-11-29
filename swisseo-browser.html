@@ -1047,6 +1047,8 @@ table.kv td:first-child{color:var(--muted)}
               <option value="25">25 %</option><option value="50">50 %</option><option value="75">75 %</option></select></label>
         </div>
         <div class="hint" id="stProg"></div>
+        <div class="mrow" id="stModeRow" hidden><span data-i18n="dialogs.statistics.display">Display</span>
+          <div class="seg" id="stMode"><button type="button" class="on" data-v="cont" data-i18n="dialogs.statistics.continuous">Continuous</button><button type="button" data-v="years" data-i18n="dialogs.statistics.byYear">By year</button></div></div>
         <div id="stChart"></div>
       </div></div>
 
@@ -7497,11 +7499,35 @@ const fmtNum = v => fmtLoc(v, Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 1 ? 2 : 3)
 /* Values in percent (DiscoCH, whole numbers from 0 to 100): at most d decimals, no trailing zeros. */
 const isPct = r => r.unit === "%";
 const fmtPct = (v, d) => I18N.fmtNumber(+(+v).toFixed(d), { maximumFractionDigits: d, useGrouping: false });
+/* Ticks of a date axis (ms, UTC) by its span: whole years ("2018"), month starts ("Apr 2017") or days (fmtDay), so
+   that no label is ambiguous (issue #71: the labels used to read 17-04-20). */
+function timeTicks(x0, x1) {
+  const span = (x1 - x0) / DAY, d0 = new Date(x0), d1 = new Date(x1), out = [];
+  if (span > 3 * 365) {
+    const y0 = d0.getUTCFullYear(), y1 = d1.getUTCFullYear(), step = [1, 2, 5, 10, 20, 50].find(s => (y1 - y0 + 1) / s <= 8) || 100;
+    for (let y = Math.ceil(y0 / step) * step; y <= y1; y += step) { const v = Date.UTC(y, 0, 1); if (v >= x0 && v <= x1) out.push(v); }
+    if (out.length > 1) return { ticks: out, fmt: v => String(new Date(v).getUTCFullYear()) };
+  } else if (span > 75) {
+    const m0 = d0.getUTCFullYear() * 12 + d0.getUTCMonth(), m1 = d1.getUTCFullYear() * 12 + d1.getUTCMonth();
+    const step = [1, 2, 3, 6, 12].find(s => (m1 - m0 + 1) / s <= 7) || 12;
+    for (let k = Math.ceil(m0 / step) * step; k <= m1; k += step) { const v = Date.UTC(Math.floor(k / 12), k % 12, 1); if (v >= x0 && v <= x1) out.push(v); }
+    if (out.length > 1) return { ticks: out, fmt: v => I18N.fmtDate(new Date(v), { month: "short", year: "numeric" }) };
+  }
+  out.length = 0;
+  const step = Math.max(1, Math.ceil(span / 5));
+  for (let v = Math.ceil(x0 / DAY) * DAY; v <= x1; v += step * DAY) out.push(v);
+  return { ticks: out, fmt: v => fmtDay(isoD(new Date(v))) };
+}
+/* Line chart as SVG. series: [{ name, color, pts: [{ x, y, lo?, hi?, label? }], width?, dot?, band?, gap?, legend? }]:
+   width of the line (1.8), radius of the dots (3; 0 keeps an invisible target for the tooltip), band (the lo / hi band,
+   on when every point has one), gap (a larger step in x breaks the line), legend (false: no entry). o: time (x in ms),
+   xTicks, xFmt, xMid (labels between the ticks), xMin / xMax, xLabel, yLabel, yMin, yMax, yFmt, legend (the entries
+   [{ name, color }] instead of the series), note (a hint below). */
 function lineChart(series, o) {
   const W = 640, H = 250, m = { l: 48, r: 12, t: 10, b: 34 };
   const pts = series.flatMap(s => s.pts);
-  if (!pts.length) return '<div class="hint">' + t("stats.noValues", "No valid values yet.") + "</div>";
-  let x0 = Math.min(...pts.map(p => p.x)), x1 = Math.max(...pts.map(p => p.x));
+  if (!pts.length) return '<div class="hint">' + t("stats.noValues", "No valid values yet.") + "</div>" + (o.note ? '<div class="hint">' + o.note + "</div>" : "");
+  let x0 = o.xMin != null ? o.xMin : Math.min(...pts.map(p => p.x)), x1 = o.xMax != null ? o.xMax : Math.max(...pts.map(p => p.x));
   if (x0 === x1) { x0 -= o.time ? DAY : 1; x1 += o.time ? DAY : 1; }
   const ys = pts.flatMap(p => [p.y, p.lo, p.hi]).filter(v => isFinite(v));
   const yt = niceTicks(o.yMin != null ? o.yMin : Math.min(...ys), o.yMax != null ? o.yMax : Math.max(...ys), 5);
@@ -7512,34 +7538,40 @@ function lineChart(series, o) {
     s += '<line class="gr" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + Y(t) + '" y2="' + Y(t) + '"/>' +
          '<text x="' + (m.l - 5) + '" y="' + (Y(t) + 3) + '" text-anchor="end">' + (o.yFmt || fmtNum)(t) + "</text>";
   });
-  const xt = o.xTicks || Array.from({ length: 6 }, (_, i) => x0 + (x1 - x0) * i / 5);
-  xt.forEach(t => {
+  const tt = o.time ? (o.xTicks ? { ticks: o.xTicks, fmt: v => fmtDay(isoD(new Date(v))) } : timeTicks(x0, x1)) : null;
+  const xt = tt ? tt.ticks : o.xTicks || Array.from({ length: 6 }, (_, i) => x0 + (x1 - x0) * i / 5), xf = tt ? tt.fmt : o.xFmt || fmtNum;
+  xt.forEach((t, i) => {
+    const lx = o.xMid ? (t + (i + 1 < xt.length ? xt[i + 1] : x1)) / 2 : t;
     s += '<line class="ax" x1="' + X(t) + '" x2="' + X(t) + '" y1="' + (H - m.b) + '" y2="' + (H - m.b + 4) + '"/>' +
-         '<text x="' + X(t) + '" y="' + (H - m.b + 15) + '" text-anchor="middle">' +
-         (o.time ? isoD(new Date(t)).slice(2) : (o.xFmt ? o.xFmt(t) : fmtNum(t))) + "</text>";
+         '<text x="' + X(lx) + '" y="' + (H - m.b + 15) + '" text-anchor="middle">' + xf(t) + "</text>";
   });
   s += '<line class="ax" x1="' + m.l + '" x2="' + m.l + '" y1="' + m.t + '" y2="' + (H - m.b) + '"/>' +
        '<line class="ax" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + (H - m.b) + '" y2="' + (H - m.b) + '"/>';
   if (o.xLabel) s += '<text x="' + (W - m.r) + '" y="' + (H - 3) + '" text-anchor="end">' + o.xLabel + "</text>";
   if (o.yLabel) s += '<text x="12" y="' + (m.t + 2) + '" transform="rotate(-90 12 ' + (m.t + 2) + ')" text-anchor="end">' + o.yLabel + "</text>";
+  const xy = q => X(q.x).toFixed(1) + "," + Y(q.y).toFixed(1);
   series.forEach(se => {
-    const p = se.pts.slice().sort((a, b) => a.x - b.x);
-    if (p.length && p.every(q => isFinite(q.lo) && isFinite(q.hi))) {
+    const p = se.pts.slice().sort((a, b) => a.x - b.x), parts = [];
+    p.forEach((q, i) => { if (!i || (se.gap && q.x - p[i - 1].x > se.gap)) parts.push([]); parts[parts.length - 1].push(q); });
+    if (se.band !== false && p.length && p.every(q => isFinite(q.lo) && isFinite(q.hi))) parts.forEach(g => {
       s += '<path fill="' + se.color + '" fill-opacity=".14" stroke="none" d="M' +
-        p.map(q => X(q.x).toFixed(1) + "," + Y(q.hi).toFixed(1)).join("L") + "L" +
-        p.slice().reverse().map(q => X(q.x).toFixed(1) + "," + Y(q.lo).toFixed(1)).join("L") + 'Z"/>';
-    }
-    s += '<path fill="none" stroke="' + se.color + '" stroke-width="1.8" d="M' +
-      p.map(q => X(q.x).toFixed(1) + "," + Y(q.y).toFixed(1)).join("L") + '"/>';
+        g.map(q => X(q.x).toFixed(1) + "," + Y(q.hi).toFixed(1)).join("L") + "L" +
+        g.slice().reverse().map(q => X(q.x).toFixed(1) + "," + Y(q.lo).toFixed(1)).join("L") + 'Z"/>';
+    });
+    const w = se.width || 1.8, r = se.dot != null ? se.dot : 3;
+    if (p.length) s += '<path fill="none" stroke="' + se.color + '" stroke-width="' + w + '" stroke-linejoin="round" d="' +
+      parts.map(g => "M" + g.map(xy).join("L")).join("") + '"/>';
+    // a point on its own has no line: without dots it gets a small one
+    if (!r) parts.forEach(g => { if (g.length === 1) s += '<circle cx="' + X(g[0].x).toFixed(1) + '" cy="' + Y(g[0].y).toFixed(1) + '" r="' + (w + 1) + '" fill="' + se.color + '"/>'; });
     p.forEach(q => {
-      s += '<circle cx="' + X(q.x).toFixed(1) + '" cy="' + Y(q.y).toFixed(1) + '" r="3" fill="' + se.color + '"><title>' +
-           (q.label || "") + "</title></circle>";
+      s += '<circle cx="' + X(q.x).toFixed(1) + '" cy="' + Y(q.y).toFixed(1) + '" r="' + (r || 3) + '" fill="' + se.color + '"' +
+           (r ? "" : ' fill-opacity="0"') + "><title>" + (q.label || "") + "</title></circle>";
     });
   });
   s += "</svg>";
-  if (series.length > 1 || series[0].name) {
-    s += '<div class="legend-row">' + series.map(se => '<span><i style="background:' + se.color + '"></i>' + se.name + "</span>").join("") + "</div>";
-  }
+  const leg = o.legend || series.filter(se => se.name && se.legend !== false);
+  if (leg.length) s += '<div class="legend-row">' + leg.map(se => '<span><i style="background:' + se.color + '"></i>' + se.name + "</span>").join("") + "</div>";
+  if (o.note) s += '<div class="hint" style="margin-top:4px">' + o.note + "</div>";
   return s;
 }
 /* Cell counts of nb equal classes from lo to hi (values outside go to the first or last class): from the sorted values,
@@ -7620,6 +7652,8 @@ function openStats() {
   $("#stTo").value = state.date;
   $("#stFrom").value = SOURCES[r.source].sparse ? SOURCES[r.source].firstYear + "-01-01" : addDays(state.date, r.source === "vhi" ? -60 : -120);
   stSeries = [];
+  stRange = null;
+  showModeRow();
   stRes = "coarse";
   openModal("statModal");
   runCurrentStats();
@@ -8117,27 +8151,82 @@ async function seriesDates(rec, from, to) {
     .sort((a, b) => a.date.localeCompare(b.date));
 }
 
+/* Display of the time series (issue #71): "cont" on one date axis, or "years", one line per calendar year on a month-day
+   axis. "years" is offered when the range of the run (stRange) spans more than one calendar year, for layers with one
+   value per date; switching only redraws stSeries. */
+let stMode = "cont", stRange = null;
+const yearsOk = r => !!stRange && r.type !== "rgb" && stRange.from.slice(0, 4) < stRange.to.slice(0, 4);
+const showModeRow = () => { $("#stModeRow").hidden = !(stRec && yearsOk(statRec(stRec))); };
+$$("#stMode button").forEach(b => {
+  b.onclick = () => { stMode = b.dataset.v; $$("#stMode button").forEach(c => c.classList.toggle("on", c === b)); drawSeries(); };
+});
+// reference year, min year, max year (orange and green stay apart for colour-blind readers), other years
+const YEAR_COL = { ref: "#003F6B", min: "#d9480f", max: "#0b8a5f", other: "#c4c4c4" }, YEAR_GAP = 45;
+/* x of a date in the "years" display: its day in a leap year, so that 29 February lies between 28 February and 1 March */
+const DOY0 = Date.UTC(2000, 0, 1), mdX = iso => (Date.UTC(2000, +iso.slice(5, 7) - 1, +iso.slice(8, 10)) - DOY0) / DAY;
+const MONTH_X = Array.from({ length: 12 }, (_, i) => (Date.UTC(2000, i, 1) - DOY0) / DAY);
+
 function drawSeries() {
   const r = statRec(stRec);
   const minV = isComplete(r) ? 0 : +$("#stMinValid").value, p100 = isPct(r);
   const pts = stSeries.filter(p => p.st && p.valid >= minV).sort((a, b) => a.date.localeCompare(b.date));
   const lab = p => fmtDay(p.date) + (p.valid != null ? " · " + t("series.valid", "valid {{pct}} %", { pct: fmtLoc(p.valid, 0) }) : "");
-  let series;
+  const fv = v => p100 ? fmtPct(v, 2) : fmtNum(v);
+  // one date of a single-band layer at x: mean, mean ± σ (within 0–100 for percentages), tooltip
+  const one = (p, x) => ({ x, y: p.st[0].mean,
+    lo: p100 ? Math.max(0, p.st[0].mean - p.st[0].sd) : p.st[0].mean - p.st[0].sd,
+    hi: p100 ? Math.min(100, p.st[0].mean + p.st[0].sd) : p.st[0].mean + p.st[0].sd,
+    label: lab(p) + " · " + t("series.mean", "mean {{mean}} ± {{sd}}", { mean: fv(p.st[0].mean), sd: fv(p.st[0].sd) + (p100 ? " %" : "") }) });
+  const years = stMode === "years" && yearsOk(r);
+  let series, extra = {};
   if (r.type === "rgb") {
     series = [t("layer.red", "Red"), t("layer.green", "Green"), t("layer.blue", "Blue")].map((n, i) => ({ name: n + " (" + r.bands[i].toUpperCase() + ")", color: RGB_COL[i],
       pts: pts.filter(p => p.st[i]).map(p => ({ x: Date.parse(p.date), y: p.st[i].mean, label: lab(p) + " · ρ " + fmtLoc(p.st[i].mean, 4) })) }));
+  } else if (years) {
+    ({ series, extra } = yearSeries(pts, one, fv));
   } else {
-    series = [{ name: "", color: "#003F6B", pts: pts.map(p => ({ x: Date.parse(p.date), y: p.st[0].mean,
-      lo: p100 ? Math.max(0, p.st[0].mean - p.st[0].sd) : p.st[0].mean - p.st[0].sd,
-      hi: p100 ? Math.min(100, p.st[0].mean + p.st[0].sd) : p.st[0].mean + p.st[0].sd,
-      label: lab(p) + " · " + t("series.mean", "mean {{mean}} ± {{sd}}", p100 ? { mean: fmtPct(p.st[0].mean, 2), sd: fmtPct(p.st[0].sd, 2) + " %" }
-        : { mean: fmtNum(p.st[0].mean), sd: fmtNum(p.st[0].sd) }) })) }];
+    series = [{ name: "", color: "#003F6B", pts: pts.map(p => one(p, Date.parse(p.date))) }];
   }
   // percentages: from 0 to the highest value of the area; the axis of a complete product names dates that have a map
-  const xs = pts.map(p => Date.parse(p.date)), top = p100 ? Math.max(5, ...series[0].pts.map(p => p.hi)) : 100;
-  $("#stChart").innerHTML = lineChart(series, { time: true, yLabel: (r.type === "index" && r.unit ? recName(r) : unitOf(r)) + (r.type === "rgb" ? "" : " " + t("series.meanSd", "(mean ± σ)")),
+  const xs = pts.map(p => Date.parse(p.date)), top = p100 ? Math.max(5, ...series.flatMap(s => s.pts.map(p => p.hi))) : 100;
+  $("#stChart").innerHTML = lineChart(series, Object.assign({ time: !years, yLabel: (r.type === "index" && r.unit ? recName(r) : unitOf(r)) +
+      (r.type === "rgb" ? "" : " " + (years ? t("series.meanOnly", "(mean)") : t("series.meanSd", "(mean ± σ)"))),
     yMin: r.source === "vhi" || p100 ? 0 : undefined, yMax: r.source === "vhi" || p100 ? top : undefined, yFmt: p100 ? fmtTick : null,
-    xTicks: isComplete(r) && xs.length > 1 ? (xs.length <= 6 ? xs : Array.from({ length: 6 }, (_, i) => xs[Math.round(i * (xs.length - 1) / 5)])) : null });
+    xTicks: !years && isComplete(r) && xs.length > 1 ? (xs.length <= 6 ? xs : Array.from({ length: 6 }, (_, i) => xs[Math.round(i * (xs.length - 1) / 5)])) : null }, extra));
+}
+/* The "years" display: the reference year (of the end of the range) thick and on top, the other years thin and grey, and
+   the min and max year in colour; no ± σ band, which the continuous display has. Those two are the years with the lowest and highest mean of their
+   valid dates from 1 January to the month-day of the last date of the reference year (the same period every year), among
+   the years that the range covers from 1 January and that have at least 5 valid dates in that period (fewer when no year
+   has 5, as for the products with three maps a year). A step of more than 45 days breaks a line (the continuous
+   display joins it), and the note says so. */
+function yearSeries(pts, one, fv) {
+  const ref = stRange.to.slice(0, 4), byYear = new Map();
+  pts.forEach(p => { const y = p.date.slice(0, 4); if (!byYear.has(y)) byYear.set(y, []); byYear.get(y).push(p); });
+  const refPts = byYear.get(ref) || [], cut = (refPts.length ? refPts[refPts.length - 1].date : stRange.to).slice(5);
+  const upTo = ps => { const v = ps.filter(p => p.date.slice(5) <= cut).map(p => p.st[0].mean); return { n: v.length, mean: v.reduce((a, b) => a + b, 0) / v.length }; };
+  const yrs = [...byYear.keys()].filter(y => y !== ref).sort().map(y => Object.assign({ y, full: stRange.from <= y + "-01-01" }, upTo(byYear.get(y))));
+  const most = Math.max(0, ...yrs.map(e => e.n)), need = Math.max(1, Math.min(5, most)), cand = yrs.filter(e => e.full && e.n >= need);
+  const lo = cand.length > 1 ? cand.reduce((a, b) => b.mean < a.mean ? b : a) : null;
+  let hi = cand.length > 1 ? cand.reduce((a, b) => b.mean > a.mean ? b : a) : null;
+  if (hi === lo) hi = null;
+  const line = (y, color, width, o) => Object.assign({ name: "", color, width, dot: 0, band: false, gap: YEAR_GAP,
+    pts: byYear.get(y).map(p => one(p, mdX(p.date))) }, o);
+  const series = yrs.filter(e => e !== lo && e !== hi).map(e => line(e.y, YEAR_COL.other, 1)), legend = [];
+  if (refPts.length) legend.push({ name: ref, color: YEAR_COL.ref });
+  if (lo) { series.push(line(lo.y, YEAR_COL.min, 1.6)); legend.push({ name: t("series.minYear", "Min: {{year}}", { year: lo.y }), color: YEAR_COL.min }); }
+  if (hi) { series.push(line(hi.y, YEAR_COL.max, 1.6)); legend.push({ name: t("series.maxYear", "Max: {{year}}", { year: hi.y }), color: YEAR_COL.max }); }
+  if (yrs.length > (lo ? 1 : 0) + (hi ? 1 : 0)) legend.push({ name: t("series.otherYears", "Other years"), color: YEAR_COL.other });
+  if (refPts.length) series.push(line(ref, YEAR_COL.ref, 2.6, { dot: 2.2 }));
+  const day = I18N.fmtDate(new Date(Date.UTC(2000, +cut.slice(0, 2) - 1, +cut.slice(3, 5))), { day: "numeric", month: "long" });
+  const rule = tn("series.yearsRule", "Min and max: the years with the lowest and highest mean of their valid dates from 1 January to {{day}}, the last date of {{ref}}, among the years that the range covers from 1 January and that have at least {{count}} valid date in that period.",
+    "Min and max: the years with the lowest and highest mean of their valid dates from 1 January to {{day}}, the last date of {{ref}}, among the years that the range covers from 1 January and that have at least {{count}} valid dates in that period.", need, { day, ref });
+  const r0 = refPts.length ? upTo(refPts) : null;
+  const vals = [r0 ? ref + " " + fv(r0.mean) : "", lo ? lo.y + " " + fv(lo.mean) : "", hi ? hi.y + " " + fv(hi.mean) : ""].filter(Boolean).join(", ");
+  const note = escA(rule) + " " + (lo ? t("series.yearsMeans", "Means: {{vals}}.", { vals }) : t("series.yearsNone", "Fewer than two years qualify, so there is no min and max year.")) +
+    " " + t("series.yearsGap", "A line breaks where a year has no valid date for more than 45 days.");
+  return { series, extra: { legend, note, xMin: 0, xMax: 366, xTicks: MONTH_X, xMid: true,
+    xFmt: v => I18N.monthNames("short")[MONTH_X.indexOf(v)] } };
 }
 
 function seriesSummary(total, stopped) {
@@ -8163,6 +8252,8 @@ async function runSeries() {
   const from = $("#stFrom").value, to = $("#stTo").value;
   if (!DATE_RE.test(from) || !DATE_RE.test(to) || from > to) { $("#stProg").textContent = t("series.badRange", "Choose a valid date range."); return; }
   stSeries = [];
+  stRange = { from, to };
+  showModeRow();
   $("#stChart").innerHTML = "";
   $("#stProg").textContent = t("status.lookingUp", "Looking up acquisitions…");
   let total = 0;

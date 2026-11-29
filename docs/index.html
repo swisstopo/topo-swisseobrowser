@@ -603,6 +603,14 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--border);padd
       over your area, not over the whole scene; you can also exclude clouds with the scene classification, terrain
       shadow, and restrict the area with any <a href="#vis-veg">vegetation mask</a>. The chart and the values can be
       downloaded as CSV.</li>
+    <li data-i18n="[html]tools-stats.li5"><b>By year</b>: when the range spans more than one calendar year, <i>Display</i> switches the chart from one
+      date axis (<i>Continuous</i>) to one line per year on an axis from January to December, without reading again. The
+      year of the end of the range is the thick blue line (the ± σ band is in the continuous display only), the other
+      years are grey, and the <b>min</b> and <b>max</b> year are orange and green: the years with the lowest and highest mean of their valid dates from
+      1 January to the last date of the reference year, among the years that the range covers from 1 January and that have
+      at least 5 valid dates in that period (fewer for products with fewer maps a year). The note below the chart names
+      that day and the means. A line breaks where a year has no valid date for more than 45 days (the continuous
+      display joins such gaps with a straight line).</li>
   </ul>
   <p data-i18n="tools-stats.p2">Some layers report differently: the two-date layers (NDDI change, NDVI difference to a reference date) give the difference and, for the
     NDVI difference, its change report (method of the NDVI Analyst of the Canton of Aargau) with the masked area, the

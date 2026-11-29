@@ -244,8 +244,11 @@
       "vegetationMask": "Maschera della vegetazione"
     },
     "statistics": {
+      "byYear": "Per anno",
       "close": "Chiudi",
       "compute": "Calcola",
+      "continuous": "Continua",
+      "display": "Visualizzazione",
       "downloadCsv": "Scarica CSV",
       "excludeCloudsAndCloud": "Escludi nubi e ombre di nubi (OmniCloudMask 1–3)",
       "excludeCloudsFromThe": "Escludi le nubi della classificazione della scena (SCL 3, 8, 9, 10)",
@@ -1047,9 +1050,13 @@
     "coarse": "Una cella di {{res}} m mescola ciò che contiene e le maschere sono applicate a quella dimensione: scegli Risoluzione piena (10 m) in alto.",
     "coarseMix": "Una cella di {{res}} m mescola ciò che contiene: scegli Risoluzione piena (10 m) in alto.",
     "failed": "Serie temporale non riuscita: {{msg}}",
+    "maxYear": "Max: {{year}}",
     "mean": "media {{mean}} ± {{sd}}",
+    "meanOnly": "(media)",
     "meanSd": "(media ± σ)",
+    "minYear": "Min: {{year}}",
     "none": "Nessuna acquisizione in questo intervallo.",
+    "otherYears": "Altri anni",
     "progress": "Lettura di {{n}} / {{total}} date (griglia di {{res}} m) · finora {{valid}} con pixel validi. Stop conserva ciò che è stato letto.",
     "progressS2": "Lettura di {{n}} / {{total}} date, le meno nuvolose per prime (griglia di {{res}} m) · finora {{valid}} con pixel validi. Stop conserva ciò che è stato letto.",
     "summary": "{{n}} date su una griglia di {{res}} m: {{valid}} con pixel validi, {{masked}} completamente mascherate, {{notCov}} non raggiunte dall'orbita del giorno.",
@@ -1057,7 +1064,13 @@
     "summaryProduct": "{{n}} date su una griglia di {{res}} m; passa sopra un punto per i dettagli.",
     "summaryProductStopped": "Interrotto dopo {{n}} date su {{total}} su una griglia di {{res}} m; passa sopra un punto per i dettagli.",
     "summaryStopped": "Interrotto dopo {{n}} date su {{total}} su una griglia di {{res}} m: {{valid}} con pixel validi, {{masked}} completamente mascherate, {{notCov}} non raggiunte dall'orbita del giorno.",
-    "valid": "validi {{pct}} %"
+    "valid": "validi {{pct}} %",
+    "yearsGap": "Una linea si interrompe dove un anno non ha date valide per più di 45 giorni.",
+    "yearsMeans": "Medie: {{vals}}.",
+    "yearsNone": "Meno di due anni soddisfano la condizione, quindi non c'è un anno min e max.",
+    "yearsRule_many": "Min e max: gli anni con la media più bassa e più alta delle loro date valide dal 1° gennaio al {{day}}, l'ultima data del {{ref}}, tra gli anni che il periodo copre dal 1° gennaio e che hanno almeno {{count}} date valide in quel periodo.",
+    "yearsRule_one": "Min e max: gli anni con la media più bassa e più alta delle loro date valide dal 1° gennaio al {{day}}, l'ultima data del {{ref}}, tra gli anni che il periodo copre dal 1° gennaio e che hanno almeno {{count}} data valida in quel periodo.",
+    "yearsRule_other": "Min e max: gli anni con la media più bassa e più alta delle loro date valide dal 1° gennaio al {{day}}, l'ultima data del {{ref}}, tra gli anni che il periodo copre dal 1° gennaio e che hanno almeno {{count}} date valide in quel periodo."
   },
   "spectral": {
     "band": "Banda",
