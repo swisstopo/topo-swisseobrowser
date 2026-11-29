@@ -214,13 +214,16 @@ def cog_url(lid, item):
 
 
 def vhi_url(item, kind="forest"):
+    # monthly maps at 30 m up to March 2017, daily maps at 10 m from April 2017
     coll = "ch.swisstopo.swisseo_vhi_v100"
     for f in stac_day(coll, item[:10]):
         if f["id"] == item:
-            for k, a in f["assets"].items():
-                if k.endswith("_" + kind + "-10m.tif") and "/" + coll + "/" in a["href"]:
-                    return a["href"]
-    return "https://data.geo.admin.ch/" + coll + "/" + item + "/" + coll + "_mosaic_" + item + "_" + kind + "-10m.tif"
+            for res in ("10m", "30m"):
+                for k, a in f["assets"].items():
+                    if k.endswith("_" + kind + "-" + res + ".tif") and "/" + coll + "/" in a["href"]:
+                        return a["href"]
+    res = "30m" if item < "2017-04" else "10m"
+    return "https://data.geo.admin.ch/" + coll + "/" + item + "/" + coll + "_mosaic_" + item + "_" + kind + "-" + res + ".tif"
 
 
 # ---------------------------------------------------------------- colours (Uint8ClampedArray: round half to even)

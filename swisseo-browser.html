@@ -2728,6 +2728,8 @@ function vectorLabels() {                          // the label layers, once the
 const STAC = "https://data.geo.admin.ch/api/stac/v0.9";
 const COLL = "ch.swisstopo.swisseo_s2-sr_v200";
 const COLL_VHI = "ch.swisstopo.swisseo_vhi_v100";
+// up to March 2017 the VHI is a monthly map (30 m), from April 2017 a daily one (10 m)
+const VHI_DAILY = "2017-04";
 const DATA = "https://data.geo.admin.ch/" + COLL + "/";
 // DiscoCH (WSL): a public bucket with a static STAC catalogue (no API) and its COGs
 const DISCOCH = "https://zhc-c.s3.cloud.switch.ch/discoch/", DOI_DISCOCH = "https://doi.org/10.1016/j.jag.2026.105394";
@@ -3440,14 +3442,14 @@ const LAYERS = [
     sub:"Vegetation Health Index over forest, vs. 1991–2020",
     desc:WMS_META["ch.swisstopo.swisseo_vhi_v100"].abstract,
     formula:"WMS GetMap\nLAYERS=ch.swisstopo.swisseo_vhi_v100\nCRS=EPSG:2056&item=<day>",
-    note:"Rendered by wms.geo.admin.ch. No-data = 110." },
+    note:"Rendered by wms.geo.admin.ch. No-data = 110. Up to March 2017 a monthly map at 30 m, since April 2017 a daily map at 10 m." },
 
   { id:"vhiveg", group:"Vegetation Health Index", name:WMS_META["ch.swisstopo.swisseo_vhi_v100_vegetation"].title, type:"wms", source:"vhi",
     wms:"ch.swisstopo.swisseo_vhi_v100_vegetation", icon:"crop", classes:VHI_CLASSES, sw:VHI_SW, fg:"#1a1206",
     sub:"Vegetation Health Index over all vegetation, vs. 1991–2020",
     desc:WMS_META["ch.swisstopo.swisseo_vhi_v100_vegetation"].abstract,
     formula:"WMS GetMap\nLAYERS=ch.swisstopo.swisseo_vhi_v100_vegetation\nCRS=EPSG:2056&item=<day>",
-    note:"Rendered by wms.geo.admin.ch. No-data = 110." },
+    note:"Rendered by wms.geo.admin.ch. No-data = 110. Up to March 2017 a monthly map at 30 m, since April 2017 a daily map at 10 m." },
 
   /* ---- Copernicus Browser Agriculture / Drought and Floods themes ---- */
   { id:"evi", group:"Indices", name:"EVI", type:"index", source:"s2", bands:["b08","b04","b02"], steps:STEPS_EVI,
@@ -3648,9 +3650,9 @@ const COP_META = {
   nddi: { thumb: "swisseo-nddi.png", cop: "# Normalized Difference Drought Index (NDDI)\n\nThe NDDI (Gu et al. 2007) combines vegetation greenness (NDVI) and vegetation water content (NDWI): NDDI = (NDVI − NDWI) / (NDVI + NDWI). Vegetation under drought stress has less water and less green, which raises the NDDI (red). By default the NDWI is computed from NIR and SWIR (B08, B11), as in the original paper; values are clipped to −1…1.\n\nThe openEO drought notebook uses the Awesome Spectral Indices formula with an NDWI from green and NIR (B03, B08), selectable as *Green*. With it NDVI + NDWI is close to zero over vegetation, and almost every pixel ends up at −1 or +1 (99.8 % in a test over Aarau, independent of the reflectance offset), so the map is saturated.\n\nMore info [here](https://doi.org/10.1029/2006GL029127) and in the [openEO notebook](https://github.com/Open-EO/openeo-community-examples/blob/main/python/50_thematic-notebooks/drought-nddi/drought-nddi.ipynb)." },
   nddichg: { thumb: "swisseo-nddichg.png", cop: "# NDDI change vs. previous year\n\nDifference between the NDDI of the selected date and the NDDI one year earlier, as in the openEO drought notebook, which compares a drought year with a baseline year. Positive values (red) mean drier conditions than a year ago, negative values (blue) wetter. The NDWI is computed from NIR and SWIR (Gu et al. 2007) by default; the notebook's green NDWI is selectable but saturates. The reference uses the acquisitions within ±20 days of the same day one year earlier (or of a reference date you choose), clearest first; each pixel takes the first one with clear data. Unlike the notebook, which averages May–July, single dates are compared, so clouds and cloud shadows are masked on both sides by default.\n\nMore info [here](https://github.com/Open-EO/openeo-community-examples/blob/main/python/50_thematic-notebooks/drought-nddi/drought-nddi.ipynb)." },
   vhidef: { thumb: "swisseo-vhidef.png", more: "https://waldtrockenheit-dashboard.vercel.app/vhi.html",
-    cop: "# VHI cumulative deficit\n\nThe cumulative forest health deficit of the [Waldtrockenheit dashboard](https://waldtrockenheit-dashboard.vercel.app/vhi.html), computed **per pixel** instead of per warning region. For every day from 1 April to the selected day (at most 31 October), the daily swissEO VHI forest map contributes 40 − VHI where the VHI is below 40, the threshold for *stressed*; a VHI of 40 or more adds nothing. A very low VHI therefore raises the sum strongly, and the sum can only grow during the season.\n\nOnly days with a VHI value count. In long periods without satellite images the VHI is missing once its 7-day window has passed, so those days add nothing and the deficit can be underestimated; the pixel inspector and the statistics show the number of days with data. Only pixels inside the VHI forest mask count (non-forest stays transparent). The dashboard rates each region against its 2018 to 2025 climatology; per pixel this would need eight seasons of daily maps, so the colours use a fixed scale here (adjustable).\n\nThe sums are computed in the browser from the daily COGs (about 30 per month), so the first view of a season takes a while; the sums are kept for the session, and stepping forward through the dates (or a timelapse) only reads the days in between.\n\nMore info [here](https://www.swisstopo.admin.ch/en/satelliteimage-swisseo-vhi)." },
+    cop: "# VHI cumulative deficit\n\nThe cumulative forest health deficit of the [Waldtrockenheit dashboard](https://waldtrockenheit-dashboard.vercel.app/vhi.html), computed **per pixel** instead of per warning region. For every day from 1 April to the selected day (at most 31 October), the daily swissEO VHI forest map contributes 40 − VHI where the VHI is below 40, the threshold for *stressed*; a VHI of 40 or more adds nothing. A very low VHI therefore raises the sum strongly, and the sum can only grow during the season.\n\nOnly days with a VHI value count. In long periods without satellite images the VHI is missing once its 7-day window has passed, so those days add nothing and the deficit can be underestimated; the pixel inspector and the statistics show the number of days with data. Daily maps exist from April 2017 (before, the VHI is a monthly map), so the seasons start in 2017. Only pixels inside the VHI forest mask count (non-forest stays transparent). The dashboard rates each region against its 2018 to 2025 climatology; per pixel this would need eight seasons of daily maps, so the colours use a fixed scale here (adjustable).\n\nThe sums are computed in the browser from the daily COGs (about 30 per month), so the first view of a season takes a while; the sums are kept for the session, and stepping forward through the dates (or a timelapse) only reads the days in between.\n\nMore info [here](https://www.swisstopo.admin.ch/en/satelliteimage-swisseo-vhi)." },
   vhiext: { thumb: "swisseo-vhiext.png", more: "https://waldtrockenheit-dashboard.vercel.app/vhi.html",
-    cop: "# VHI days in extreme stress\n\nThe number of days in extreme stress of the [Waldtrockenheit dashboard](https://waldtrockenheit-dashboard.vercel.app/vhi.html), computed **per pixel**: the days from 1 April to the selected day (at most 31 October) on which the daily swissEO VHI forest map is below 10 (*extremely stressed*). As in the dashboard the days are counted in total, not consecutively, because a counter of consecutive days would reset at every short cool or wet spell without the forest actually recovering. Classes as in the dashboard: 0, 1 to 5, 6 to 15, 16 to 30 and more than 30 days.\n\nDays without a VHI value do not count (see *VHI cumulative deficit*).\n\nMore info [here](https://www.swisstopo.admin.ch/en/satelliteimage-swisseo-vhi)." },
+    cop: "# VHI days in extreme stress\n\nThe number of days in extreme stress of the [Waldtrockenheit dashboard](https://waldtrockenheit-dashboard.vercel.app/vhi.html), computed **per pixel**: the days from 1 April to the selected day (at most 31 October) on which the daily swissEO VHI forest map is below 10 (*extremely stressed*). As in the dashboard the days are counted in total, not consecutively, because a counter of consecutive days would reset at every short cool or wet spell without the forest actually recovering. Classes as in the dashboard: 0, 1 to 5, 6 to 15, 16 to 30 and more than 30 days.\n\nDays without a VHI value do not count, and the seasons start in 2017 (see *VHI cumulative deficit*).\n\nMore info [here](https://www.swisstopo.admin.ch/en/satelliteimage-swisseo-vhi)." },
   fdc: { thumb: "swisseo-fdc.png", more: "https://custom-scripts.sentinel-hub.com/sentinel-2/forest_disturbance_classification/",
     cop: "# Forest Disturbance Classification\n\nA LightGBM classification of forest disturbances by Jonas Viehweger and Martin Puhm (Joanneum Research, EvoLand project), published as a Sentinel Hub custom script. From a single date it assigns every pixel to *bark beetle* (brown), *clear cut* (grey), *salvage logged* (grey too, low confidence), *wildfire* (dark brown) or *windthrow* (blue); *healthy* forest is not drawn. It was trained on samples from Germany, Sweden and Spain (macro F1 0.83), works best on recent, large disturbances and is only valid on forest, so the forest mask is on by default. Expect classification errors and validate the results.\n\n**Input scaling:** the trees split on Sentinel Hub L2A digital numbers in the convention DN = 10000 × reflectance (data before processing baseline 04.00, e.g. the script's 2019 example). swissEO stores DN = (ρ + 0.1) × 10000, so the script receives DN − 1000, clamped at 0. The Copernicus Browser feeds recent scenes without removing the offset (see the README on harmonizeValues), so its result can differ there. The 150 trees are loaded unchanged from the script on first use.\n\nMore info [here](https://custom-scripts.sentinel-hub.com/sentinel-2/forest_disturbance_classification/)." },
   ndvidiff22: { thumb: "swisseo-ndvidiff22.png", more: "https://doi.org/10.1080/01431168608948945",
@@ -5121,7 +5123,8 @@ function seasonItems(endDay) {
   if (to < from) return Promise.resolve([]);
   const key = from + "|" + to;
   if (!seasonItemsReq.has(key)) {
-    const q = stacAll(COLL_VHI, from, to).then(fs => fs.map(f => f.id).sort());
+    // daily maps only: the monthly maps before April 2017 are not days of the season
+    const q = stacAll(COLL_VHI, from, to).then(fs => fs.map(f => f.id).filter(id => id >= VHI_DAILY).sort());
     q.catch(() => seasonItemsReq.delete(key));
     seasonItemsReq.set(key, q);
   }
@@ -7294,13 +7297,15 @@ $("#aoiBbGo").onclick = () => {
 
 /* ---- AOI sampling: rasterise the polygon on a grid and read the COGs over it ---- */
 const VHI_DATA = "https://data.geo.admin.ch/" + COLL_VHI + "/";
-/* VHI COG for AOI extraction: the href of the STAC item's forest-10m / vegetation-10m asset
-   (the documented file name is the fallback). Display stays on the WMS. */
+/* VHI COG for AOI extraction: the href of the STAC item's forest / vegetation asset (the documented file name is the
+   fallback). Display stays on the WMS. Up to March 2017 the VHI is a monthly map at 30 m (items of the 1st of each
+   month, only -30m.tif), from 3 April 2017 a daily map at 10 m (VHI_DAILY, issue #70). */
 const vhiUrl = (id, rec) => {
   const kind = rec.wms.endsWith("_vegetation") ? "vegetation" : "forest";
   const f = featById.get(id), assets = (f && f.assets) || {};
-  for (const k in assets) if (k.endsWith("_" + kind + "-10m.tif") && assets[k].href && assets[k].href.includes("/" + COLL_VHI + "/")) return assets[k].href;
-  return VHI_DATA + id + "/" + COLL_VHI + "_mosaic_" + id + "_" + kind + "-10m.tif";
+  for (const m of ["10m", "30m"]) for (const k in assets)
+    if (k.endsWith("_" + kind + "-" + m + ".tif") && assets[k].href && assets[k].href.includes("/" + COLL_VHI + "/")) return assets[k].href;
+  return VHI_DATA + id + "/" + COLL_VHI + "_mosaic_" + id + "_" + kind + (id < VHI_DAILY ? "-30m.tif" : "-10m.tif");
 };
 /* What the statistics read for a layer: Barren Soil is summarised by its BSI, the two-date layers by
    their index on each date. */

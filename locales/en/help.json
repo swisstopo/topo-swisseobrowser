@@ -51,7 +51,7 @@
     "td32": "Background maps, names on the map, Go to Place",
     "td33": "swisstopo, map.geo.admin.ch",
     "td4": "swissEO VHI",
-    "td5": "Daily Vegetation Health Index for forest and all vegetation, relative to 1991–2020; VHI season layers",
+    "td5": "Vegetation Health Index for forest and all vegetation, relative to 1991–2020: monthly at 30 m from 1991, daily at 10 m since April 2017; VHI season layers (from 2017)",
     "td6": "<a href=\"https://www.swisstopo.admin.ch/en/satelliteimage-swisseo-vhi\" target=\"_blank\" rel=\"noopener\">swisstopo</a>, <a href=\"https://www.meteoswiss.admin.ch\" target=\"_blank\" rel=\"noopener\">MeteoSwiss</a>",
     "td7": "swissEO NDVIdiff and NDVIz",
     "td8": "NDVI change compared with the previous year, and NDVI anomaly, for the forest, at the end of July, August and September",
