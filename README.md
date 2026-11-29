@@ -646,6 +646,12 @@ The swissEO Browser therefore always uses the physical reflectance.
     no valid date for more than 45 days (the continuous display joins it). Switching redraws what has been read, also
     after Stop.
   - *Spectral explorer*: mean surface reflectance of all 12 bands (± σ), with CSV download.
+- **Windows** ([#62](https://github.com/swisstopo/topo-swisseobrowser/issues/62)): *Statistical info*, the spectral
+  explorer, the image download and the timelapse float over the map, which stays usable behind them (no backdrop).
+  They move by their title bar (mouse, pen or touch; the place is kept for the session) and shrink to it with the
+  button next to × or a double click on the title; minimised, they keep working. Escape closes the window in front.
+  The download and the timelapse follow the view and the AOI; a changed AOI computes the selected date of the
+  statistics and the spectral explorer again (the time series on *Compute*), and removing the AOI closes both.
 - **Image download**: three tabs as in the Copernicus Browser:
   - *Basic*: the current view as PNG or JPG, with captions (datasource, date, scale bar) and an optional
     description, map overlays, legend, crop to AOI and an optional AOI outline; works in compare mode and in 3D.

@@ -347,6 +347,10 @@
       "post": "Publication portrait 4:5 · 1080 × 1350 px",
       "square": "Carré 1:1 · 1080 × 1080 px",
       "landscape": "Paysage 16:9 · 1920 × 1080 px"
+    },
+    "window": {
+      "minimise": "Réduire",
+      "restore": "Restaurer"
     }
   },
   "env": {
@@ -1045,6 +1049,7 @@
     "yExt": "jours moyens VHI < 10"
   },
   "series": {
+    "aoiChanged": "La zone d'intérêt a changé : Calculer lit à nouveau la série temporelle.",
     "badRange": "Choisissez une plage de dates valide.",
     "cloudCover": "Lecture de la couverture nuageuse de {{got}} / {{n}} scènes…",
     "coarse": "Une cellule de {{res}} m mélange ce qu'elle contient, et les masques sont appliqués à cette taille : choisissez Pleine résolution (10 m) en haut.",

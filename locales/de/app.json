@@ -343,6 +343,10 @@
       "post": "Hochformat-Beitrag 4:5 · 1080 × 1350 px",
       "square": "Quadrat 1:1 · 1080 × 1080 px",
       "landscape": "Querformat 16:9 · 1920 × 1080 px"
+    },
+    "window": {
+      "minimise": "Minimieren",
+      "restore": "Wiederherstellen"
     }
   },
   "env": {
@@ -1036,6 +1040,7 @@
     "yExt": "mittlere Tage VHI < 10"
   },
   "series": {
+    "aoiChanged": "Das Interessengebiet hat sich geändert: Berechnen liest die Zeitreihe neu.",
     "badRange": "Wählen Sie einen gültigen Datumsbereich.",
     "cloudCover": "Wolkenbedeckung von {{got}} / {{n}} Szenen wird gelesen…",
     "coarse": "Eine Zelle von {{res}} m vermischt, was in ihr liegt, und die Masken werden in dieser Grösse angewendet: Wählen Sie oben Volle Auflösung (10 m).",

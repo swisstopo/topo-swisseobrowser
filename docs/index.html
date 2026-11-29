@@ -568,6 +568,11 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--border);padd
 
   <h2 data-i18n="[html]tools.title" id="tools"><span class="n">2</span>Tools</h2>
   <p data-i18n="[html]tools.p1">The tools are the buttons at the top right of the map, below the <span class="key">i</span>.</p>
+  <p data-i18n="[html]tools.p2"><b>Statistical info</b>, the <b>spectral explorer</b>, <b>image download</b> and <b>timelapse</b> open in windows
+    over the map, which stays usable behind them. Drag a window by its title bar; the button next to <b>×</b> (or a double
+    click on the title) shrinks it to its title bar and back, and <b>×</b> or <span class="key">Esc</span> closes the window in
+    front. A minimised window keeps working; the download and the timelapse follow the view and the area of interest,
+    and the statistics compute the selected date again when the area changes.</p>
 
   <h3 data-i18n="tools-search.title" id="tools-search">Place search</h3>
   <p data-i18n="[html]tools-search.p1"><b>Go to Place</b> searches places, addresses, municipalities, districts and cantons with the location search of
@@ -625,7 +630,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--border);padd
     <li data-i18n="[html]tools-stats.li4"><b>Full resolution (10 m)</b>: the selected date and the time series are computed at 10 m, in pieces of
       1024 × 1024 cells (about 10 × 10 km). The selected date shows the pieces done; the time series shows its points as
       the dates are read, and <i>Stop</i> keeps them. A canton takes a few minutes, a time series longer; closing the
-      dialog or changing a setting stops it. Counts, mean, standard deviation, minimum and maximum are exact, the median
+      window or changing a setting stops it, minimising it does not. Counts, mean, standard deviation, minimum and maximum are exact, the median
       and percentiles to a fraction of a thousandth.</li>
   </ul>
   <p data-i18n="[html]tools-stats.p4"><b>Download CSV</b> below the statistics of the selected date saves them at the resolution used: the settings and

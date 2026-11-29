@@ -347,6 +347,10 @@
       "post": "Post verticale 4:5 · 1080 × 1350 px",
       "square": "Quadrato 1:1 · 1080 × 1080 px",
       "landscape": "Orizzontale 16:9 · 1920 × 1080 px"
+    },
+    "window": {
+      "minimise": "Riduci",
+      "restore": "Ripristina"
     }
   },
   "env": {
@@ -1045,6 +1049,7 @@
     "yExt": "giorni medi VHI < 10"
   },
   "series": {
+    "aoiChanged": "L'area di interesse è cambiata: Calcola legge di nuovo la serie temporale.",
     "badRange": "Scegli un intervallo di date valido.",
     "cloudCover": "Lettura della copertura nuvolosa di {{got}} / {{n}} scene…",
     "coarse": "Una cella di {{res}} m mescola ciò che contiene e le maschere sono applicate a quella dimensione: scegli Risoluzione piena (10 m) in alto.",

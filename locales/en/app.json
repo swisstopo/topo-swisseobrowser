@@ -343,6 +343,10 @@
       "visualisation": "Visualisation",
       "week": "week",
       "year": "year"
+    },
+    "window": {
+      "minimise": "Minimise",
+      "restore": "Restore"
     }
   },
   "env": {
@@ -1036,6 +1040,7 @@
     "yExt": "mean days VHI < 10"
   },
   "series": {
+    "aoiChanged": "The area of interest has changed: press Compute to read the time series again.",
     "badRange": "Choose a valid date range.",
     "cloudCover": "Reading cloud cover of {{got}} / {{n}} scenes…",
     "coarse": "A cell of {{res}} m mixes what lies in it, and the masks are applied at that size: choose Full resolution (10 m) at the top.",
