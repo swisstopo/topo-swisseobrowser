@@ -8254,7 +8254,7 @@ $$("#stMode button").forEach(b => {
   b.onclick = () => { stMode = b.dataset.v; $$("#stMode button").forEach(c => c.classList.toggle("on", c === b)); drawSeries(); };
 });
 // reference year, min year, max year (orange and green stay apart for colour-blind readers), other years
-const YEAR_COL = { ref: "#003F6B", min: "#d9480f", max: "#0b8a5f", other: "#c4c4c4" }, YEAR_GAP = 45;
+const YEAR_COL = { ref: "#003F6B", min: "#d9480f", max: "#0b8a5f", other: "#c4c4c4" }, YEAR_GAP = 31;
 /* x of a date in the "years" display: its day in a leap year, so that 29 February lies between 28 February and 1 March */
 const DOY0 = Date.UTC(2000, 0, 1), mdX = iso => (Date.UTC(2000, +iso.slice(5, 7) - 1, +iso.slice(8, 10)) - DOY0) / DAY;
 const MONTH_X = Array.from({ length: 12 }, (_, i) => (Date.UTC(2000, i, 1) - DOY0) / DAY);
@@ -8291,8 +8291,9 @@ function drawSeries() {
    the min and max year in colour; no ± σ band, which the continuous display has. Those two are the years with the lowest and highest mean of their
    valid dates from 1 January to the month-day of the last date of the reference year (the same period every year), among
    the years that the range covers from 1 January and that have at least 5 valid dates in that period (fewer when no year
-   has 5, as for the products with three maps a year). A step of more than 45 days breaks a line (the continuous
-   display joins it), and the note says so. */
+   has 5, as for the products with three maps a year). A step of more than 31 days breaks a line (the continuous
+   display joins it), and the note says so; a month, so that the monthly maps (VHI before April 2017, NDVIz,
+   NDVIdiff) stay joined. */
 function yearSeries(pts, one, fv) {
   const ref = stRange.to.slice(0, 4), byYear = new Map();
   pts.forEach(p => { const y = p.date.slice(0, 4); if (!byYear.has(y)) byYear.set(y, []); byYear.get(y).push(p); });
@@ -8317,7 +8318,7 @@ function yearSeries(pts, one, fv) {
   const r0 = refPts.length ? upTo(refPts) : null;
   const vals = [r0 ? ref + " " + fv(r0.mean) : "", lo ? lo.y + " " + fv(lo.mean) : "", hi ? hi.y + " " + fv(hi.mean) : ""].filter(Boolean).join(", ");
   const note = escA(rule) + " " + (lo ? t("series.yearsMeans", "Means: {{vals}}.", { vals }) : t("series.yearsNone", "Fewer than two years qualify, so there is no min and max year.")) +
-    " " + t("series.yearsGap", "A line breaks where a year has no valid date for more than 45 days.");
+    " " + t("series.yearsGap", "A line breaks where a year has no valid date for more than 31 days.");
   return { series, extra: { legend, note, xMin: 0, xMax: 366, xTicks: MONTH_X, xMid: true,
     xFmt: v => I18N.monthNames("short")[MONTH_X.indexOf(v)] } };
 }

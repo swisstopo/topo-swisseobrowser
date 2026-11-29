@@ -1061,7 +1061,7 @@
     "summaryProductStopped": "Gestoppt nach {{n}} von {{total}} Daten auf einem Raster von {{res}} m; für Details mit der Maus über einen Punkt fahren.",
     "summaryStopped": "Gestoppt nach {{n}} von {{total}} Daten auf einem Raster von {{res}} m: {{valid}} mit gültigen Pixeln, {{masked}} vollständig maskiert, {{notCov}} vom Orbit des Tages nicht erfasst.",
     "valid": "gültig {{pct}} %",
-    "yearsGap": "Eine Linie bricht ab, wo ein Jahr mehr als 45 Tage kein gültiges Datum hat.",
+    "yearsGap": "Eine Linie bricht ab, wo ein Jahr mehr als 31 Tage kein gültiges Datum hat.",
     "yearsMeans": "Mittel: {{vals}}.",
     "yearsNone": "Weniger als zwei Jahre erfüllen die Bedingung, daher gibt es kein Min- und Max-Jahr.",
     "yearsRule_one": "Min und Max: die Jahre mit dem tiefsten und dem höchsten Mittel ihrer gültigen Daten vom 1. Januar bis {{day}}, dem letzten Datum von {{ref}}, unter den Jahren, die der Zeitraum ab dem 1. Januar abdeckt und die in dieser Zeit mindestens {{count}} gültiges Datum haben.",

@@ -1070,7 +1070,7 @@
     "summaryProductStopped": "Interrotto dopo {{n}} date su {{total}} su una griglia di {{res}} m; passa sopra un punto per i dettagli.",
     "summaryStopped": "Interrotto dopo {{n}} date su {{total}} su una griglia di {{res}} m: {{valid}} con pixel validi, {{masked}} completamente mascherate, {{notCov}} non raggiunte dall'orbita del giorno.",
     "valid": "validi {{pct}} %",
-    "yearsGap": "Una linea si interrompe dove un anno non ha date valide per più di 45 giorni.",
+    "yearsGap": "Una linea si interrompe dove un anno non ha date valide per più di 31 giorni.",
     "yearsMeans": "Medie: {{vals}}.",
     "yearsNone": "Meno di due anni soddisfano la condizione, quindi non c'è un anno min e max.",
     "yearsRule_many": "Min e max: gli anni con la media più bassa e più alta delle loro date valide dal 1° gennaio al {{day}}, l'ultima data del {{ref}}, tra gli anni che il periodo copre dal 1° gennaio e che hanno almeno {{count}} date valide in quel periodo.",

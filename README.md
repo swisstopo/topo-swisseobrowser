@@ -643,7 +643,7 @@ The swissEO Browser therefore always uses the physical reflectance.
     are the years with the lowest and highest mean of their valid dates from 1 January to the month-day of the last date
     of the reference year, among the years that the range covers from 1 January and that have at least 5 valid dates in
     that period (fewer when no year has 5, as for the products with three maps a year); a line breaks where a year has
-    no valid date for more than 45 days (the continuous display joins it). Switching redraws what has been read, also
+    no valid date for more than 31 days (the continuous display joins it; the monthly maps stay joined). Switching redraws what has been read, also
     after Stop.
   - *Spectral explorer*: mean surface reflectance of all 12 bands (± σ), with CSV download.
 - **Windows** ([#62](https://github.com/swisstopo/topo-swisseobrowser/issues/62)): *Statistical info*, the spectral

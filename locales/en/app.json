@@ -1061,7 +1061,7 @@
     "summaryProductStopped": "Stopped after {{n}} of {{total}} dates on a {{res}} m grid; hover a point for details.",
     "summaryStopped": "Stopped after {{n}} of {{total}} dates on a {{res}} m grid: {{valid}} with valid pixels, {{masked}} fully masked, {{notCov}} not reached by that day's orbit.",
     "valid": "valid {{pct}} %",
-    "yearsGap": "A line breaks where a year has no valid date for more than 45 days.",
+    "yearsGap": "A line breaks where a year has no valid date for more than 31 days.",
     "yearsMeans": "Means: {{vals}}.",
     "yearsNone": "Fewer than two years qualify, so there is no min and max year.",
     "yearsRule_one": "Min and max: the years with the lowest and highest mean of their valid dates from 1 January to {{day}}, the last date of {{ref}}, among the years that the range covers from 1 January and that have at least {{count}} valid date in that period.",
