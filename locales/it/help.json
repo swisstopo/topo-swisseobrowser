@@ -162,7 +162,7 @@
     "box1": "<b>Suggerimento:</b> le nubi sono l'ostacolo principale. Se l'immagine è bianca, prova un giorno prima o dopo, oppure abbassa il cursore delle nubi in modo che vengano proposti solo i giorni sereni.",
     "cap1": "<b>Fig. 3</b> Il calendario evidenzia i giorni con immagini sulla vista attuale della mappa.",
     "img1": "Calendario con i giorni con dati e il cursore delle nubi",
-    "li1": "<span class=\"key\">‹</span> e <span class=\"key\">›</span> passano al giorno precedente o successivo <b>con dati per l'area visibile</b>;",
+    "li1": "<span class=\"key\">‹</span> e <span class=\"key\">›</span> passano al giorno precedente o successivo <b>con dati per l'area visibile</b>; lo stesso fanno i tasti <span class=\"key\">←</span> e <span class=\"key\">→</span> della tastiera (fuori dai campi di testo);",
     "li2": "il pulsante con la freccia <span class=\"key\">↗</span> passa all'immagine più recente;",
     "li3": "il pulsante rotondo apre il <b>calendario</b>: i giorni con dati sono evidenziati; il cursore imposta la copertura nuvolosa massima.",
     "p1": "Sentinel-2 sorvola la Svizzera ogni pochi giorni, quindi ci sono immagini per molti giorni, ma non per tutti. In alto nel menu:",
@@ -377,7 +377,7 @@
     "li2": "<b>Legenda</b> con una scala dei colori regolabile (min. / max.) e <i>Reimposta la scala dei colori</i>.",
     "li3": "<b>Maschere</b>: vedi le due sezioni successive.",
     "li4": "<b>Mostra effetti e opzioni avanzate</b>: guadagno, gamma, gli intervalli rosso / verde / blu e l'opacità. Per i compositi di bande anche <i>Resa</i> (stiramento standard o la curva tonale <i>True color optimized</i> del Copernicus Browser) e <i>Guadagno adattivo</i>, che evita neve e nubi saturate. <i>Reimposta gli effetti</i> annulla tutte le modifiche.",
-    "p1": "Scegliendo un livello si apre il suo menu (tranne per i colori naturali, il cui menu resta chiuso); la freccia sul livello attivo lo apre e lo chiude:",
+    "p1": "Scegliendo un livello si apre il suo menu (tranne per i colori naturali, il cui menu resta chiuso); la freccia sul livello attivo lo apre e lo chiude, e i livelli scelti in seguito mantengono questo stato:",
     "title": "Modificare una visualizzazione"
   },
   "vis-veg": {

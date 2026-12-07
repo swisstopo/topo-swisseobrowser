@@ -323,7 +323,9 @@ The swissEO Browser therefore always uses the physical reflectance.
   order lies in Switzerland) or degrees, minutes, seconds with N / E, and MGRS; the single result names the point in
   LV95 and goes there at 1:25,000 with a pin. Points more than 50 km outside Switzerland are reported as outside the map.
 - **Date selection as in Copernicus Browser**: a link without a date opens on the latest date with data;
-  ‹ › jump to the previous / next date with data, the arrow button jumps to the latest one. The calendar,
+  ‹ › jump to the previous / next date with data, and so do the Left / Right keys of the keyboard everywhere
+  outside text fields, sliders and dialogs, also with the map focused (issue #80; Up / Down still pan the map);
+  the arrow button jumps to the latest one. The calendar,
   ‹ › and the grey "no data" date only consider acquisitions that **reach the map view**: the swath edge
   runs diagonally through each mosaic, so the data footprint of every relative orbit (`ORBIT_NR`) is read
   once from the coarsest B04 overview (≈ 640 m) and the calendar updates when the map moves.
@@ -524,8 +526,8 @@ The swissEO Browser therefore always uses the physical reflectance.
 - **Layer list**: clicking a layer shows it (check mark). Clicking the active layer again hides it, so
   only the background map is shown (no check mark, a hint above the list); one more click shows it again.
   The layer menu (legend, masks, effects) opens and closes with the chevron; on start it is closed unless
-  the link opens it. Choosing a layer opens its menu, except True color, whose menu stays closed until the
-  chevron opens it.
+  the link opens it. Choosing a layer opens its menu, except True color's; once the chevron has closed or
+  opened a menu, every layer chosen afterwards keeps that state, True color included (issue #79).
 - **Layer pull-down**
   - the Copernicus Browser title, description and "More info" link (Sentinel Hub custom-scripts page;
     swisstopo product page for True color L2A and the swissEO-specific layers); `</>` shows the formula

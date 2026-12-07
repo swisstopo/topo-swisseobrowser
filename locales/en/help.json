@@ -162,7 +162,7 @@
     "box1": "<b>Tip:</b> clouds are the biggest obstacle. If the image is white, try a day before or after, or lower the cloud slider so that only clear days are offered.",
     "cap1": "<b>Fig. 3</b> The calendar marks the days with images over the current map view.",
     "img1": "Calendar with the days with data and the cloud slider",
-    "li1": "<span class=\"key\">‹</span> and <span class=\"key\">›</span> jump to the previous or next day <b>with data for the area you see</b>;",
+    "li1": "<span class=\"key\">‹</span> and <span class=\"key\">›</span> jump to the previous or next day <b>with data for the area you see</b>; so do the <span class=\"key\">←</span> and <span class=\"key\">→</span> keys of the keyboard (outside text fields);",
     "li2": "the arrow button <span class=\"key\">↗</span> jumps to the latest image;",
     "li3": "the round button opens the <b>calendar</b>: days with data are marked; the slider sets the maximum cloud cover.",
     "p1": "Sentinel-2 passes over Switzerland every few days, so there are images for many, but not all days. At the top of the menu:",
@@ -377,7 +377,7 @@
     "li2": "<b>Legend</b> with an adjustable colour scale (min / max) and <i>Reset colour scale</i>.",
     "li3": "<b>Masks</b>: see the next two sections.",
     "li4": "<b>Show effects and advanced options</b>: gain, gamma, the red / green / blue ranges and the opacity. For the band composites also <i>Look</i> (standard stretch or the <i>True color optimized</i> tone curve of the Copernicus Browser) and <i>Adaptive gain</i>, which avoids saturated snow and clouds. <i>Reset effects</i> undoes all changes.",
-    "p1": "Choosing a layer opens its menu (except True color, whose menu stays closed); the chevron on the active layer opens and closes it:",
+    "p1": "Choosing a layer opens its menu (except True color, whose menu stays closed); the chevron on the active layer opens and closes it, and the layers you choose afterwards keep the state you set:",
     "title": "Modifying a visualization"
   },
   "vis-veg": {

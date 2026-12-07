@@ -134,9 +134,9 @@
     "goToTheLatest": "Vai alla data più recente con dati",
     "maxCloudCoverage": "Copertura nuvolosa mass.:",
     "maximumCloudCoverage": "Copertura nuvolosa massima",
-    "nextDateWithData": "Data successiva con dati",
+    "nextDateWithData": "Data successiva con dati (→)",
     "nextMonth": "Mese successivo",
-    "previousDateWithData": "Data precedente con dati",
+    "previousDateWithData": "Data precedente con dati (←)",
     "previousMonth": "Mese precedente"
   },
   "dateInfo": {

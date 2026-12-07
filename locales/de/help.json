@@ -162,7 +162,7 @@
     "box1": "<b>Tipp:</b> Wolken sind das grösste Hindernis. Wenn das Bild weiss ist, versuchen Sie einen Tag davor oder danach, oder senken Sie den Wolkenregler, damit nur klare Tage angeboten werden.",
     "cap1": "<b>Abb. 3</b> Der Kalender markiert die Tage mit Bildern über der aktuellen Kartenansicht.",
     "img1": "Kalender mit den Tagen mit Daten und dem Wolkenregler",
-    "li1": "<span class=\"key\">‹</span> und <span class=\"key\">›</span> springen zum vorherigen oder nächsten Tag <b>mit Daten für das sichtbare Gebiet</b>;",
+    "li1": "<span class=\"key\">‹</span> und <span class=\"key\">›</span> springen zum vorherigen oder nächsten Tag <b>mit Daten für das sichtbare Gebiet</b>; ebenso die Tasten <span class=\"key\">←</span> und <span class=\"key\">→</span> der Tastatur (ausserhalb von Textfeldern);",
     "li2": "die Pfeil-Schaltfläche <span class=\"key\">↗</span> springt zum neuesten Bild;",
     "li3": "die runde Schaltfläche öffnet den <b>Kalender</b>: Tage mit Daten sind markiert; der Schieberegler legt die maximale Wolkenbedeckung fest.",
     "p1": "Sentinel-2 überfliegt die Schweiz alle paar Tage, es gibt also für viele, aber nicht für alle Tage Bilder. Oben im Menü:",
@@ -377,7 +377,7 @@
     "li2": "<b>Legende</b> mit einstellbarer Farbskala (Min. / Max.) und <i>Farbskala zurücksetzen</i>.",
     "li3": "<b>Masken</b>: siehe die nächsten zwei Abschnitte.",
     "li4": "<b>Effekte und erweiterte Optionen anzeigen</b>: Verstärkung, Gamma, die Bereiche für Rot / Grün / Blau und die Deckkraft. Für die Bandkomposite auch <i>Darstellung</i> (Standard-Streckung oder die Tonkurve <i>True color optimized</i> des Copernicus Browser) und <i>Adaptive Verstärkung</i>, die übersteuerten Schnee und Wolken vermeidet. <i>Effekte zurücksetzen</i> macht alle Änderungen rückgängig.",
-    "p1": "Beim Wählen einer Ebene öffnet sich ihr Menü (ausser bei Echtfarben, deren Menü geschlossen bleibt); der Pfeil an der aktiven Ebene öffnet und schliesst es:",
+    "p1": "Beim Wählen einer Ebene öffnet sich ihr Menü (ausser bei Echtfarben, deren Menü geschlossen bleibt); der Pfeil an der aktiven Ebene öffnet und schliesst es, und die danach gewählten Ebenen behalten diesen Zustand:",
     "title": "Eine Visualisierung anpassen"
   },
   "vis-veg": {

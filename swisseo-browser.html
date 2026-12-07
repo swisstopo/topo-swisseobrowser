@@ -662,9 +662,9 @@ table.kv td:first-child{color:var(--muted)}
         <div class="card" id="dateCard">
           <div id="dateRow">
             <div class="dbox">
-              <button data-i18n="[title]date.previousDateWithData" id="dPrev" title="Previous date with data"></button>
+              <button data-i18n="[title]date.previousDateWithData" id="dPrev" title="Previous date with data (←)"></button>
               <input data-i18n="[title]date.clickToOpenThe" id="dateTxt" type="text" spellcheck="false" autocomplete="off" title="Click to open the calendar">
-              <button data-i18n="[title]date.nextDateWithData" id="dNext" title="Next date with data"></button>
+              <button data-i18n="[title]date.nextDateWithData" id="dNext" title="Next date with data (→)"></button>
             </div>
             <span data-i18n="[title]date.maximumCloudCoverage" id="ccBadge" title="Maximum cloud coverage"></span>
             <button data-i18n="[title]date.goToTheLatest" id="btnLatest" title="Go to the latest date with data"></button>
@@ -5262,6 +5262,13 @@ let configId = "DEFAULT";          // the configuration (theme) whose layers are
 let current = null, currentCfg = null;
 let applyToken = 0;
 const expanded = new Set();        // layers whose menu (legend, masks, options) is open; closed on start
+/* The menu of a newly chosen layer keeps the state last set with the chevron (issue #79); before that it opens,
+   except True color's. */
+let menuPref = null;
+function openMenuOnChoose(rec) {
+  if (menuPref === null ? rec.id !== "true" : menuPref) expanded.add(rec.id);
+  else expanded.delete(rec.id);
+}
 let layerOff = false;               // the active layer is hidden: only the background map is shown
 const showCode = new Set();
 const advOpen = new Set();
@@ -5443,7 +5450,7 @@ function selectLayer(rec) {
     compare = [];
     currentRec = rec;
     lastLayer[configId] = rec.id;
-    if (rec.id !== "true") expanded.add(rec.id);
+    openMenuOnChoose(rec);
     renderLayerList();
     if (srcChanged) { dateGrey(false); updateCcBadge(); renderCal(); }
     setCompareMode(false, true);
@@ -5459,7 +5466,7 @@ function selectLayer(rec) {
   layerOff = false;
   currentRec = rec;
   lastLayer[configId] = rec.id;
-  if (rec.id !== "true") expanded.add(rec.id);       // choosing a layer opens its menu; True color's stays closed
+  openMenuOnChoose(rec);
   renderLayerList();
   if (srcChanged) { dateGrey(false); updateCcBadge(); renderCal(); }
   applyLayer();
@@ -5596,6 +5603,20 @@ async function stepDate(dir) {
 }
 $("#dPrev").onclick = () => stepDate(-1);
 $("#dNext").onclick = () => stepDate(1);
+/* The Left and Right keys do the same (issue #80), also when the map has the focus: in the capture phase, so the map
+   does not pan sideways as well (Up and Down still pan it). Text fields, sliders, pull-downs and the windows keep their
+   keys. They work with the menu hidden or on the Info tab too; while a search runs (button disabled) a key, auto-repeats
+   included, is ignored. */
+document.addEventListener("keydown", e => {
+  if ((e.key !== "ArrowLeft" && e.key !== "ArrowRight") || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const tg = e.target;
+  if (tg.closest && (tg.closest("input, textarea, select, [contenteditable], .modal") || tg.isContentEditable)) return;
+  const btn = e.key === "ArrowLeft" ? $("#dPrev") : $("#dNext");
+  e.preventDefault();
+  e.stopPropagation();
+  if (btn.disabled) return;
+  stepDate(e.key === "ArrowLeft" ? -1 : 1);
+}, true);
 /* The latest date with data in the view (also used on start when the link has no date). */
 async function gotoLatest() {
   setStatus(t("status.searchLatest", "Searching the latest date with data…"));
@@ -6238,7 +6259,7 @@ function layerItem(box, rec) {
       const chev = el("button", "ib");
       chev.title = ex ? t("layerList.hideOptions", "Hide legend and options") : t("layerList.showOptions", "Show legend and options");
       chev.innerHTML = ex ? UI.up : UI.down;
-      chev.onclick = () => { if (ex) expanded.delete(rec.id); else expanded.add(rec.id); renderLayerList(); writeUrlSoon(); };
+      chev.onclick = () => { if (ex) expanded.delete(rec.id); else expanded.add(rec.id); menuPref = !ex; renderLayerList(); writeUrlSoon(); };
       bar.append(add, sp, code, chev);
       w.append(bar);
       if (ex) w.append(layerBody(rec));

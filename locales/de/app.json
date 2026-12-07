@@ -132,9 +132,9 @@
     "goToTheLatest": "Zum neuesten Datum mit Daten",
     "maxCloudCoverage": "Max. Bewölkung:",
     "maximumCloudCoverage": "Maximale Bewölkung",
-    "nextDateWithData": "Nächstes Datum mit Daten",
+    "nextDateWithData": "Nächstes Datum mit Daten (→)",
     "nextMonth": "Nächster Monat",
-    "previousDateWithData": "Vorheriges Datum mit Daten",
+    "previousDateWithData": "Vorheriges Datum mit Daten (←)",
     "previousMonth": "Vorheriger Monat"
   },
   "dateInfo": {

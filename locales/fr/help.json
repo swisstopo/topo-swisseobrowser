@@ -162,7 +162,7 @@
     "box1": "<b>Astuce :</b> les nuages sont le plus grand obstacle. Si l'image est blanche, essayez un jour avant ou après, ou baissez le curseur des nuages pour que seuls les jours dégagés soient proposés.",
     "cap1": "<b>Fig. 3</b> Le calendrier marque les jours avec des images sur la vue actuelle de la carte.",
     "img1": "Calendrier avec les jours avec des données et le curseur des nuages",
-    "li1": "<span class=\"key\">‹</span> et <span class=\"key\">›</span> passent au jour précédent ou suivant <b>avec des données pour la zone visible</b> ;",
+    "li1": "<span class=\"key\">‹</span> et <span class=\"key\">›</span> passent au jour précédent ou suivant <b>avec des données pour la zone visible</b>, de même que les touches <span class=\"key\">←</span> et <span class=\"key\">→</span> du clavier (hors des champs de texte) ;",
     "li2": "le bouton fléché <span class=\"key\">↗</span> passe à l'image la plus récente ;",
     "li3": "le bouton rond ouvre le <b>calendrier</b> : les jours avec des données sont marqués ; le curseur fixe la couverture nuageuse maximale.",
     "p1": "Sentinel-2 survole la Suisse tous les quelques jours : il y a donc des images pour beaucoup de jours, mais pas pour tous. En haut du menu :",
@@ -377,7 +377,7 @@
     "li2": "<b>Légende</b> avec une échelle de couleurs réglable (min. / max.) et <i>Réinitialiser l'échelle de couleurs</i>.",
     "li3": "<b>Masques</b> : voir les deux sections suivantes.",
     "li4": "<b>Afficher les effets et les options avancées</b> : gain, gamma, les plages rouge / vert / bleu et l'opacité. Pour les composites de bandes aussi <i>Rendu</i> (étirement standard ou la courbe tonale <i>True color optimized</i> du Copernicus Browser) et <i>Gain adaptatif</i>, qui évite la neige et les nuages saturés. <i>Réinitialiser les effets</i> annule toutes les modifications.",
-    "p1": "Choisir une couche ouvre son menu (sauf pour les couleurs naturelles, dont le menu reste fermé) ; le chevron de la couche active l'ouvre et le ferme :",
+    "p1": "Choisir une couche ouvre son menu (sauf pour les couleurs naturelles, dont le menu reste fermé) ; le chevron de la couche active l'ouvre et le ferme, et les couches choisies ensuite gardent cet état :",
     "title": "Modifier une visualisation"
   },
   "vis-veg": {
