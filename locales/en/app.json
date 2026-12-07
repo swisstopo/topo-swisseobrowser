@@ -210,12 +210,11 @@
       "visualised": "Visualised"
     },
     "feedback": {
-      "cc": "Cc",
       "close": "Close",
       "copied": "Copied",
       "copy": "Copy",
       "copyText": "Copy text",
-      "intro": "Your mail app should open now with a prepared message. If nothing happens (no mail app is set up on this computer), copy the addresses and the text into any mail program.",
+      "intro": "Your mail app should open now with a prepared message. If nothing happens (no mail app is set up on this computer), copy the address and the text into any mail program.",
       "openMailApp": "Open mail app",
       "subject": "Subject",
       "title": "Feedback by e-mail",

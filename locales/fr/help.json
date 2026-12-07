@@ -120,7 +120,7 @@
   "share": {
     "cap1": "<b>Fig. 22</b> Le retour et les quatre formulaires de signalement dans l'onglet Info.",
     "img1": "Onglet Info avec les boutons Retour et signalements",
-    "li1": "<b>Retour</b> ouvre un e-mail à l'équipe swissEO dans le programme de messagerie de votre ordinateur, ainsi qu'une fenêtre avec les adresses et le texte préparé à copier, au cas où aucune messagerie n'est configurée ;",
+    "li1": "<b>Retour</b> ouvre un e-mail à l'équipe swissEO dans le programme de messagerie de votre ordinateur, ainsi qu'une fenêtre avec l'adresse et le texte préparé à copier, au cas où aucune messagerie n'est configurée ;",
     "li2": "<b>Signaler un problème / une amélioration</b> ouvre un formulaire GitHub de l'un de quatre types : <i>Corriger ou modifier une couche</i>, <i>Modifier un texte ou une traduction</i>, <i>Signaler un problème général</i> ou <i>Proposer une amélioration</i>. Il faut pour cela un compte GitHub gratuit.",
     "p1": "La barre d'adresse est mise à jour à chaque modification : lieu, date, filtre de nuages, configuration et couche, le menu de couche ouvert, l'échelle de couleurs, les masques (aussi le masque de végétation avec ses classes, catégories, limites ou essences), les effets, la liste de comparaison, la couche WMS / WMTS, la carte de fond et les étiquettes, la zone d'intérêt, la vue 3D (inclinaison, direction, modèle altimétrique et exagération verticale) et la langue. Le bouton <b>Copier le lien</b> (icône de chaîne) la copie. Les liens utilisent des coordonnées suisses (LV95) pour le centre de la carte, comme map.geo.admin.ch.",
     "p2": "En haut de l'onglet <b>Info</b> :",

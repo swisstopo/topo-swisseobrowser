@@ -326,9 +326,8 @@
     "feedback": {
       "title": "Rückmeldung per E-Mail",
       "close": "Schliessen",
-      "intro": "Ihr Mailprogramm sollte sich jetzt mit einer vorbereiteten Nachricht öffnen. Falls nichts geschieht (auf diesem Computer ist kein Mailprogramm eingerichtet), kopieren Sie die Adressen und den Text in ein beliebiges Mailprogramm.",
+      "intro": "Ihr Mailprogramm sollte sich jetzt mit einer vorbereiteten Nachricht öffnen. Falls nichts geschieht (auf diesem Computer ist kein Mailprogramm eingerichtet), kopieren Sie die Adresse und den Text in ein beliebiges Mailprogramm.",
       "to": "An",
-      "cc": "Cc",
       "subject": "Betreff",
       "copy": "Kopieren",
       "copyText": "Text kopieren",

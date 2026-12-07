@@ -725,8 +725,8 @@ The swissEO Browser therefore always uses the physical reflectance.
   [topo-drought-briefing](https://github.com/swisstopo/topo-drought-briefing): every message carries the **permalink of the
   current view** and a one-line summary of what is on the map (layer, id, date of its data, BETA; the compare list or the
   WMS / WMTS layer), so a sentence or two is enough. A local copy links to the same view on the public website.
-  - *Feedback*: an e-mail to david.oesch@swisstopo.ch and joan.sturm@swisstopo.ch, opened in the mail app of the computer;
-    a dialog shows the addresses, the subject and the text to copy as well, since a browser cannot tell whether a mail
+  - *Feedback*: an e-mail to the team address geodata@swisstopo.ch (issue #81), opened in the mail app of the computer;
+    a dialog shows the address, the subject and the text to copy as well, since a browser cannot tell whether a mail
     app is set up (issue #44);
   - *Report an issue / improvement*: a new GitHub issue in this repository whose title and text the viewer writes
     (URL parameters `title` and `body`), with the permalink, the layer and, for problems, the browser already in it, and

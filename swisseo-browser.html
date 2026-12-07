@@ -884,10 +884,9 @@ table.kv td:first-child{color:var(--muted)}
       <div class="modal" id="fbModal"><div class="box narrow">
         <div class="mhead"><h3 data-i18n="dialogs.feedback.title">Feedback by e-mail</h3><button data-i18n="[title]dialogs.feedback.close" class="x" data-close title="Close">×</button></div>
         <div data-i18n="dialogs.feedback.intro" class="hint" style="margin-bottom:10px">Your mail app should open now with a prepared message.
-          If nothing happens (no mail app is set up on this computer), copy the addresses and the text into any mail program.</div>
+          If nothing happens (no mail app is set up on this computer), copy the address and the text into any mail program.</div>
         <div class="exgrid">
           <span data-i18n="dialogs.feedback.to">To</span><span class="rng"><input type="text" id="fbTo" readonly><button data-i18n="dialogs.feedback.copy" class="btn sm sec" data-copy="fbTo">Copy</button></span>
-          <span data-i18n="dialogs.feedback.cc">Cc</span><span class="rng"><input type="text" id="fbCc" readonly><button data-i18n="dialogs.feedback.copy" class="btn sm sec" data-copy="fbCc">Copy</button></span>
           <span data-i18n="dialogs.feedback.subject">Subject</span><span class="rng"><input type="text" id="fbSubj" readonly><button data-i18n="dialogs.feedback.copy" class="btn sm sec" data-copy="fbSubj">Copy</button></span>
         </div>
         <textarea id="fbBody" readonly style="margin-top:8px"></textarea>
@@ -9437,9 +9436,8 @@ async function showSceneInfo(rec, ids) {
 I18N.onChange(() => { if (currentCfg && currentCfg.rec === currentRec) showSceneInfo(currentRec, currentCfg.scenes); });
 
 /* ---- Feedback and issues: every message carries the permalink of the current view ---- */
-/* One address in "to", the other in "cc": a list in "to" needs a separator (comma or semicolon) that not every
-   mail client accepts (issue #1). */
-const FEEDBACK_TO = "david.oesch@swisstopo.ch", FEEDBACK_CC = "joan.sturm@swisstopo.ch";
+/* One team address, no personal ones (issue #81). */
+const FEEDBACK_TO = "geodata@swisstopo.ch";
 const REPO = "https://github.com/swisstopo/topo-swisseobrowser";
 const PUBLIC_URL = "https://swisstopo.github.io/topo-swisseobrowser/";
 /* The link to the current view; a local copy (file, localhost) links to the same view on the public website. */
@@ -9483,7 +9481,7 @@ const FEEDBACK_SUBJ = "Feedback swissEO Browser";
 const feedbackBody = () => "Link to my view: " + viewLink() + "\nOn the map: " + viewSummary() + "\n\nMy feedback:\n";
 function feedbackMail(body) {
   const e = encodeURIComponent;
-  return "mailto:" + FEEDBACK_TO + "?cc=" + FEEDBACK_CC + "&subject=" + e(FEEDBACK_SUBJ) + "&body=" + e(body || feedbackBody());
+  return "mailto:" + FEEDBACK_TO + "?subject=" + e(FEEDBACK_SUBJ) + "&body=" + e(body || feedbackBody());
 }
 function feedbackLinks() {
   const link = viewLink(), sum = viewSummary();
@@ -9527,7 +9525,7 @@ function issueBody(k, link, sum, browser) {
    So the dialog opens as well, with the addresses and the text to copy. */
 $("#btnFeedback").onclick = () => {
   const body = feedbackBody(), href = feedbackMail(body);
-  $("#fbTo").value = FEEDBACK_TO; $("#fbCc").value = FEEDBACK_CC; $("#fbSubj").value = FEEDBACK_SUBJ; $("#fbBody").value = body;
+  $("#fbTo").value = FEEDBACK_TO; $("#fbSubj").value = FEEDBACK_SUBJ; $("#fbBody").value = body;
   $("#fbOpen").href = href;
   openModal("fbModal");
   location.href = href;

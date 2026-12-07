@@ -330,9 +330,8 @@
     "feedback": {
       "title": "Riscontro via e-mail",
       "close": "Chiudi",
-      "intro": "Il tuo programma di posta dovrebbe aprirsi ora con un messaggio già preparato. Se non succede nulla (su questo computer non è configurato alcun programma di posta), copia gli indirizzi e il testo in un programma di posta qualsiasi.",
+      "intro": "Il tuo programma di posta dovrebbe aprirsi ora con un messaggio già preparato. Se non succede nulla (su questo computer non è configurato alcun programma di posta), copia l'indirizzo e il testo in un programma di posta qualsiasi.",
       "to": "A",
-      "cc": "Cc",
       "subject": "Oggetto",
       "copy": "Copia",
       "copyText": "Copia il testo",

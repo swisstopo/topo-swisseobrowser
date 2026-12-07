@@ -330,9 +330,8 @@
     "feedback": {
       "title": "Retour par e-mail",
       "close": "Fermer",
-      "intro": "Votre programme de messagerie devrait maintenant s'ouvrir avec un message préparé. Si rien ne se passe (aucune messagerie n'est configurée sur cet ordinateur), copiez les adresses et le texte dans le programme de messagerie de votre choix.",
+      "intro": "Votre programme de messagerie devrait maintenant s'ouvrir avec un message préparé. Si rien ne se passe (aucune messagerie n'est configurée sur cet ordinateur), copiez l'adresse et le texte dans le programme de messagerie de votre choix.",
       "to": "À",
-      "cc": "Cc",
       "subject": "Objet",
       "copy": "Copier",
       "copyText": "Copier le texte",

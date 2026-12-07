@@ -120,7 +120,7 @@
   "share": {
     "cap1": "<b>Fig. 22</b> Il riscontro e i quattro moduli di segnalazione nella scheda Info.",
     "img1": "Scheda Info con i pulsanti Riscontro e segnalazioni",
-    "li1": "<b>Riscontro</b> apre un'e-mail al team swissEO nel programma di posta del tuo computer e inoltre una finestra con gli indirizzi e il testo preparato da copiare, nel caso in cui non sia configurato alcun programma di posta;",
+    "li1": "<b>Riscontro</b> apre un'e-mail al team swissEO nel programma di posta del tuo computer e inoltre una finestra con l'indirizzo e il testo preparato da copiare, nel caso in cui non sia configurato alcun programma di posta;",
     "li2": "<b>Segnalare un problema / miglioramento</b> apre un modulo GitHub di uno di quattro tipi: <i>Correggere o modificare un livello</i>, <i>Modificare un testo o una traduzione</i>, <i>Segnalare un problema generale</i> o <i>Proporre un miglioramento</i>. Serve un account GitHub gratuito.",
     "p1": "La barra degli indirizzi viene aggiornata a ogni modifica: luogo, data, filtro delle nubi, configurazione e livello, il menu del livello aperto, la scala dei colori, le maschere (anche la maschera della vegetazione con le sue classi, categorie, limiti o specie), gli effetti, l'elenco di confronto, il livello WMS / WMTS, la mappa di sfondo e le etichette, l'area di interesse, la vista 3D (inclinazione, direzione, modello altimetrico ed esagerazione verticale) e la lingua. Il pulsante <b>Copia link</b> (icona a catena) la copia. I link usano coordinate svizzere (LV95) per il centro della mappa, come map.geo.admin.ch.",
     "p2": "In alto nella scheda <b>Info</b>:",
