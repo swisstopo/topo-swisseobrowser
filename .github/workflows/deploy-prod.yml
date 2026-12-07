@@ -81,7 +81,7 @@ jobs:
           while read -r f; do cp "public/previews/$f" _site/public/previews/; done < "$RUNNER_TEMP/previews.txt"
           cp -r docs _site/docs
           cp -r lib _site/lib
-          # the languages: all translation files are deployed, the page offers only the reviewed ones
+          # the languages: all translation files are deployed, the page offers those of the step below
           cp -r js _site/js
           cp -r locales _site/locales
 
@@ -93,13 +93,12 @@ jobs:
           python3 tools/build-catalog.py --env prod --check
           python3 tools/build-catalog.py --env prod --page _site/index.html
 
-      # Production offers only the languages a native speaker has reviewed. The translation files of
-      # the others are deployed too, so integration tests and later activation need no other change:
-      # to offer French or Italian, add "fr" or "it" to `offered` below (tools/assemble-local.ps1 reads
-      # the same line).
+      # Production offers the languages of `offered` below, today all four. The translation files of a
+      # language left out are deployed too, so taking one out (e.g. while its translation is reworked)
+      # and putting it back is this one line (tools/assemble-local.ps1 reads the same line).
       - name: The languages production offers
         run: |
-          offered='["en","de"]'
+          offered='["en","de","fr","it"]'
           marker='const LANGS_OFFERED = null; // replaced on deploy'
           for f in _site/index.html _site/docs/index.html; do       # the app and its help page
             grep -qF "$marker" "$f" || { echo "::error::the LANGS_OFFERED marker is missing in $f"; exit 1; }

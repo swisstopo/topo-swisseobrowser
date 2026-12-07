@@ -61,7 +61,7 @@ if ($Env -eq "int") {
   foreach ($f in @("$Out/index.html", "$Out/docs/index.html")) {
     Edit-Utf8 $f { param($t) $t.Replace("https://swisstopo.github.io/topo-swisseobrowser", $Site) }
   }
-  # production offers only the reviewed languages: the list is the `offered=` line of deploy-prod.yml
+  # the languages production offers: the list is the `offered=` line of deploy-prod.yml
   $m = Select-String -Path ".github/workflows/deploy-prod.yml" -Pattern "^\s*offered='(\[[^\]]*\])'" | Select-Object -First 1
   if (-not $m) { throw "deploy-prod.yml has no offered='[...]' line" }
   $offered = $m.Matches[0].Groups[1].Value

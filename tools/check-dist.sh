@@ -48,7 +48,7 @@ if [ -n "$env" ]; then
   # the version of the Info tab (README, Releases), written by the deploy
   grep -q '^const APP_VERSION = {"v":"[^"]*","sha":"[0-9a-f]\{40\}","date":"[0-9-]\{10\}"};' "$page" ||
     { echo "::error::the page does not say which version it is (APP_VERSION)"; exit 1; }
-  # the languages: production offers only reviewed ones (written by the deploy), integration all;
+  # the languages: production offers the list the deploy writes, integration all;
   # every offered language needs its translation file, and English its reference
   if [ "$env" = prod ]; then
     grep -q '^const LANGS_OFFERED = \[' "$page" ||

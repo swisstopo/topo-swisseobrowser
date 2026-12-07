@@ -7,10 +7,11 @@
   instead. En-dashes in number ranges (1991–2020, −1…1) are fine.
 - UI and documentation texts are in English. Highlight stories have at most ten lines and credit their
   source.
-- Keep the "Not for operational use" notice and the AI note ("Please note that AI (Claude Code with the Opus 5.5 model,
-  medium effort) was used extensively to prepare this website ...") in the README (the help page no longer has
-  them, at the user's request); do not add other mentions of Claude to the page or the documentation. In the application itself the warning is the red
-  integration bar, and the Info tab only links to the README and the help page (issue #39): it holds four short cards
+- Keep the AI note ("Please note that AI (Claude Code with the Opus 5.5 model, medium effort) was used extensively to
+  prepare this website ...") in the README (the help page no longer has it, at the user's request); do not add other
+  mentions of Claude to the page or the documentation. The "Not for operational use" notice was removed from the
+  README, the Info tab and the help page for production (2026-12-07, at the user's request): do not add it back. The
+  only warning left is the red integration bar (hidden in production), and the Info tab only links to the README and the help page (issue #39): it holds four short cards
   (Feedback, Selected date, How this works, Terms) and no explanations of its own, so nothing is written twice.
 
 ## Repository
@@ -98,8 +99,8 @@
   address: check it returns 200), formulas, units; the GitHub issue texts stay English. Dates and numbers on
   screen through `fmtDay` / `fmtLoc` / `fmtTick`, exports and links keep the machine format. A function in the
   page that declares its own `t` hides the helper: name such variables differently. A changed view in the
-  help needs its screenshots again in every language (`tools/screenshots`). Production offers only reviewed
-  languages: the `offered=` line in `deploy-prod.yml` (today `["en","de"]`), written into the page and the help
+  help needs its screenshots again in every language (`tools/screenshots`). Production offers the languages of
+  the `offered=` line in `deploy-prod.yml` (today all four, `["en","de","fr","it"]`), written into the page and the help
   page as `LANGS_OFFERED` and read by `tools/assemble-local.ps1`.
 - **Layer verification**: only the user ticks a layer as verified (`verified: true` in
   `catalog/layers.yaml`). Unverified means the BETA label on integration and not offered in production.

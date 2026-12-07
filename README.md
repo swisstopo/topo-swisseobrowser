@@ -1056,22 +1056,22 @@ warnings. To see a translation, serve the folder (`python -m http.server`) and o
 `swisseo-browser.html?lang=de`; on non-production hosts every key missing in the current language is named
 once in the browser console.
 
-**Production** offers only the languages a native speaker has reviewed, today English and German. The list
-is the line `offered='["en","de"]'` in [`deploy-prod.yml`](.github/workflows/deploy-prod.yml) (step *The
-languages production offers*), which writes it into the page and the help page as `const LANGS_OFFERED`;
-[`tools/assemble-local.ps1`](tools/assemble-local.ps1) reads the same line for a local production build. All
-translation files are deployed anyway, and integration offers all four languages.
+**Production** offers the languages of one line, today all four: `offered='["en","de","fr","it"]'` in
+[`deploy-prod.yml`](.github/workflows/deploy-prod.yml) (step *The languages production offers*), which writes it
+into the page and the help page as `const LANGS_OFFERED`; [`tools/assemble-local.ps1`](tools/assemble-local.ps1)
+reads the same line for a local production build. All translation files are deployed anyway, and integration
+always offers all four languages.
 
-To offer **French or Italian** in production once a native speaker has reviewed it:
+To take a language out of production (e.g. while its translation is reworked) or put it back:
 
-1. Check the translation on integration (`?lang=fr`, the help page included) and run
+1. Before putting it back, check the translation on integration (`?lang=fr`, the help page included) and run
    `python tools/check-locales.py`: it must report no errors and no keys still to translate.
-2. Add the language to that one line, e.g. `offered='["en","de","fr"]'` or `offered='["en","de","fr","it"]'`.
+2. Edit that one line, e.g. `offered='["en","de","fr"]'` without Italian.
 3. Optionally check the result locally: `powershell -File tools/assemble-local.ps1 -Env prod -Out _prod`
    (it runs `tools/check-dist.sh`, which fails if a file of an offered language is missing).
 4. Commit on `int` and merge into `main` through the pull request; the production deploy does the rest.
 
-Taking a language out again is the same edit in reverse. With one language the selector shows only EN.
+With one language the selector shows only EN.
 
 **The help screenshots** are in `docs/img/` (English) and `docs/img/<lng>/` (the others, under the same
 names); a missing one falls back to English. [`tools/screenshots/`](tools/screenshots/screenshots.mjs) takes all
@@ -1327,8 +1327,6 @@ Example:
   the LV95 grid per tile (accurate to about a pixel), not reprojected per pixel. Services whose images come without
   CORS headers cannot be shown at all (WebGL); the timelapse, statistics and pixel inspector only work with the swissEO layers.
   Only the default style and the default time of a layer are used.
-- The French and Italian translations have not yet been reviewed by native speakers, so production offers
-  English and German only (see [Languages](#languages)).
 
 ## Credits and terms
 
