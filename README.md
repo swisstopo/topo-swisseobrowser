@@ -11,11 +11,6 @@ It carries a red bar at the top and is **not for operational use**. The producti
 **Search and ask questions about this repository:** [DeepWiki](https://deepwiki.com/swisstopo/topo-swisseobrowser)
 generates browsable documentation from the code and this README and answers questions about them.
 
-> **Not for operational use.** This is an experimental beta prototype: values, renderings and statistics
-> are computed in the browser, are not validated and may be wrong or incomplete. For authoritative data use
-> the swisstopo products and services directly. Every layer is being checked in depth; see
-> [Layer verification](#layer-verification).
->
 > Please note that AI (Claude Code with the Opus 5.5 model, medium effort) was used extensively to prepare this
 > website, adapting it from the Copernicus Browser. The indices were edited and tested manually in QGIS or with
 > rasterio and GDAL.
@@ -726,7 +721,7 @@ The swissEO Browser therefore always uses the physical reflectance.
   layers, the open WMS / WMTS service and layer, basemap and label overlay, AOI, 3D with tilt and direction); the *Copy link* icon (chain) at the top left of the map
   copies it. Areas and custom masks loaded from a URL are shared as that URL;
   areas imported from a file only when they are small, masks from a file never.
-- **Feedback and issues** (Info tab, end of the *not for operational use* notice), as in
+- **Feedback and issues** (Info tab, *Feedback* card), as in
   [topo-drought-briefing](https://github.com/swisstopo/topo-drought-briefing): every message carries the **permalink of the
   current view** and a one-line summary of what is on the map (layer, id, date of its data, BETA; the compare list or the
   WMS / WMTS layer), so a sentence or two is enough. A local copy links to the same view on the public website.
@@ -1361,7 +1356,7 @@ Example:
   (Philipp Reich, 10 August 2026) and [SRF Meteo](https://www.srf.ch/meteo/meteo-stories/trockenheit-in-der-schweiz-die-duerre-aus-der-vogelperspektive)
   (Roman Brogli, Timothy Schwitter, 9 July 2026) and [Blick](https://www.blick.ch/schweiz/ostschweiz/thurgau/untersee-faellt-auf-tiefsten-august-wert-seit-1930/49bvg7s)
   (12 August 2026), shortened and translated; the images are swissEO S2-SR TCI.
-- Please note that AI (Claude Code with the Opus 5.5 model, medium effort) was used extensively to prepare this website, adapting it from the Copernicus Browser. The indices were edited and tested manually in QGIS or with rasterio and GDAL. Not for operational use.
+- Please note that AI (Claude Code with the Opus 5.5 model, medium effort) was used extensively to prepare this website, adapting it from the Copernicus Browser. The indices were edited and tested manually in QGIS or with rasterio and GDAL.
 - The repository keeps the upstream MIT license ([LICENSE.md](LICENSE.md)): the layer titles and
   descriptions in `COP_META` and the thumbnails in `public/previews/` come from the Copernicus Browser (except the
   `swisseo-*.png` previews, rendered from swissEO data).
