@@ -69,7 +69,7 @@ const VIEWS = {
   "statistics":      { q: { center: "2582500,1208000", zoom: 18.6, layerId: "ndvi", aoi: SEELAND },
                        act: async p => { await p.click("#aoiStats"); await p.waitForTimeout(60000); } },
   "terrain-3d":      { q: ALETSCH, wait: 20000 },
-  "forest-vhi":      { q: { center: "2573500,1214500", zoom: 20, themeId: "FOREST", layerId: "vhidef", layerMenu: "open" }, wait: 60000 },
+  "forest-vhi":      { q: { center: "2573500,1214500", zoom: 20, themeId: "FOREST", layerId: "vhi", layerMenu: "open" }, wait: 60000 },
   "effects":         { q: { center: "2612000,1186000", zoom: 18.6, layerMenu: "open" }, clip: [0, 0, 420, 900],
                        act: async p => { await p.evaluate(() => { const b = [...document.querySelectorAll("#layerlist .lyr-body > button.lnk")].find(x => x.style.marginTop === "14px"); if (b) b.click(); });
                                          await p.waitForTimeout(1500); }, scroll: "#layerlist .lyr-body > button.lnk[style*='14px']" },

@@ -232,7 +232,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--border);padd
     the <i>NDVI</i> shows how green and vital plants are, the <i>Moisture index</i> shows water stress.</p>
   <ol class="steps">
     <li data-i18n="[html]t4.li1">Pick a <b>Configuration</b> in the pull-down: <i>Default</i> (all general layers), <i>Agriculture</i>,
-      <i>Drought</i>, <i>Drought 2026</i> (with stories) or <i>Forest</i>.</li>
+      <i>Forest</i> or <i>Drought 2026</i> (with stories).</li>
     <li data-i18n="t4.li2">Click a layer in the list. It appears on the map and gets a check mark. Clicking it again hides it.</li>
     <li data-i18n="[html]t4.li3">Open the layer menu with the chevron <span class="key">⌄</span> on the active layer: you get a description,
       the legend and the settings.</li>
@@ -333,17 +333,16 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--border);padd
   <p data-i18n="[html]vis-layers.p1">A <b>configuration</b> (called <i>theme</i> in the Copernicus Browser) is a list of layers for a topic:</p>
   <table>
     <tr><th data-i18n="vis-layers.th1">Configuration</th><th data-i18n="vis-layers.th2">Layers</th></tr>
-    <tr><td data-i18n="vis-layers.td1">Default</td><td data-i18n="vis-layers.td2">composites (true color, false color, urban, Highlight Optimized Natural Color, SWIR, agriculture, geology, Barren Soil), indices (NDVI, NDWI, moisture index, NDSI, NBR, AOT, SAVI), swissEO VHI forest and vegetation, swissEO NDVIdiff, scene classification, cloud mask, terrain</td></tr>
+    <tr><td data-i18n="vis-layers.td1">Default</td><td data-i18n="vis-layers.td2">composites (true color, false color, Highlight Optimized Natural Color), indices (swissEO VHI vegetation, swissEO NDVIdiff and NDVIz, NDVI, EVI, moisture index, NDWI, NDSI, NBR), scene classification, cloud mask, terrain</td></tr>
     <tr><td data-i18n="vis-layers.td3">Agriculture</td><td data-i18n="vis-layers.td4">true color, NDVI, EVI, NDRE, MTVI2 (the indices Agroscope recommends for crops), on the farmland of the Nutzungsflächen</td></tr>
-    <tr><td data-i18n="vis-layers.td5">Drought</td><td data-i18n="vis-layers.td6">true color, NDVI, EVI, moisture index, Moisture Stress, swissEO VHI, swissEO NDVIdiff and NDVIz, NDDI and NDDI change, NDVI difference to a reference date</td></tr>
+    <tr><td data-i18n="vis-layers.td9">Forest</td><td data-i18n="vis-layers.td10">true color, swissEO VHI forest, swissEO NDVIdiff and NDVIz, NDVI, EVI, moisture index, NBR</td></tr>
     <tr><td data-i18n="vis-layers.td7">Drought 2026</td><td data-i18n="[html]vis-layers.td8">only the <a href="#vis-hl">highlights</a>; each story opens the true color of its two dates</td></tr>
-    <tr><td data-i18n="vis-layers.td9">Forest</td><td data-i18n="vis-layers.td10">true color, NDVI, EVI, swissEO VHI forest, VHI cumulative deficit, VHI days in extreme stress, swissEO NDVIdiff and NDVIz, NDVI difference to a reference date, NBR, moisture index, Forest Disturbance Classification</td></tr>
   </table>
   <p data-i18n="vis-layers.p2">The true color is the image delivered with each swissEO mosaic. All other layers are computed from the bands in
     your browser, or read from the swissEO products (VHI, NDVIdiff, NDVIz). When several satellite passes cover the
     same day, they are joined into one mosaic, the most recent on top.</p>
-  <figure><img data-i18n="[alt]vis-layers.img1" src="img/forest-vhi.jpg" alt="VHI cumulative deficit above La Neuveville" width="1400" height="900">
-    <figcaption data-i18n="[html]vis-layers.cap1"><b>Fig. 9</b> Configuration <i>Forest</i>: the VHI cumulative deficit from 1 April to 13 August 2026 above La Neuveville, with its description.</figcaption></figure>
+  <figure><img data-i18n="[alt]vis-layers.img1" src="img/forest-vhi.jpg" alt="swissEO VHI forest above La Neuveville" width="1400" height="900">
+    <figcaption data-i18n="[html]vis-layers.cap1"><b>Fig. 9</b> Configuration <i>Forest</i>: the swissEO VHI forest of 13 August 2026 above La Neuveville, with its description.</figcaption></figure>
 
   <h3 data-i18n="vis-date.title" id="vis-date">Date and cloud filter</h3>
   <p data-i18n="[html]vis-date.p1">A link without a date opens on the latest day with data. The arrows and the calendar only offer days whose

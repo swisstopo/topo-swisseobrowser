@@ -26,11 +26,15 @@ configurations:
     beta: false
     groups:
       - title: "Composites"
-        layers: ["true", "nir", "urban", "hon", "swir", "agri", "geo", "barren"]
+        layers: ["true", "nir", "hon"]
       - title: "Indices"
-        layers: ["ndvi", "ndwi", "ndmi", "ndsi", "nbr", "aot", "savi", "vhi", "vhiveg", "ndvidiff"]
+        layers: ["vhiveg", "ndvidiff", "ndviz", "ndvi", "evi", "ndmi", "ndwi", "ndsi", "nbr"]
       - title: "Masks & quality"
         layers: ["scl", "cloud", "terrain"]
+      # the layers that are not verified yet, apart for a better overview (issue #87); the group is empty
+      # in production and left out there
+      - title: "BETA"
+        layers: ["swir", "savi", "urban", "geo", "aot", "nddi", "nddichg"]
   - key: AGRICULTURE
     name: "Agriculture"
     beta: false
@@ -38,23 +42,17 @@ configurations:
     masks: { vegetation: "lnf:a.dw.dp.r.o.dk.g.s.h.u.so.v" }
     groups:
       - title: "Layers"
-        layers: ["true", "ndvi", "evi", "ndre", "mtvi2"]
-  - key: DROUGHT
-    name: "Drought"
-    beta: false
-    groups:
-      - title: "Layers"
-        layers: ["true", "ndvi", "evi", "ndmi", "mstress", "vhi", "vhiveg", "ndvidiff", "ndvidiff2", "ndvidiff22", "ndvidiff23", "ndviz", "discoch", "nddi", "nddichg", "analyst"]
-  - key: DROUGHT2026
-    name: "Drought 2026"
-    beta: false
-    highlights: drought2026
-    # only the highlights: each story opens its own layer (true colour), so no layer list
-    groups: []
+        layers: ["true", "ndvi", "evi", "ndre", "mtvi2", "barren", "agri", "mstress"]
   - key: FOREST
     name: "Forest"
     beta: false
     masks: { vegetation: "forest" }
     groups:
       - title: "Layers"
-        layers: ["true", "ndvi", "evi", "vhi", "vhidef", "vhiext", "ndvidiff", "ndvidiff2", "ndvidiff22", "ndvidiff23", "ndviz", "discoch", "analyst", "nbr", "ndmi", "fdc"]
+        layers: ["true", "vhi", "ndvidiff", "ndviz", "ndvi", "evi", "ndmi", "nbr", "analyst", "discoch", "vhidef", "vhiext", "ndvidiff2", "ndvidiff22", "ndvidiff23", "fdc"]
+  - key: DROUGHT2026
+    name: "Drought 2026"
+    beta: false
+    highlights: drought2026
+    # only the highlights: each story opens its own layer (true colour), so no layer list
+    groups: []

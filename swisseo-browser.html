@@ -3738,16 +3738,15 @@ const HIGHLIGHTS = {
 /* catalog:configs:start */
 const CONFIGS = {
   DEFAULT: { name: "Default", beta: false, groups: [
-    ["Composites", ["true", "nir", "urban", "hon", "swir", "agri", "geo", "barren"]],
-    ["Indices", ["ndvi", "ndwi", "ndmi", "ndsi", "nbr", "aot", "savi", "vhi", "vhiveg", "ndvidiff"]],
-    ["Masks & quality", ["scl", "cloud", "terrain"]]] },
+    ["Composites", ["true", "nir", "hon"]],
+    ["Indices", ["vhiveg", "ndvidiff", "ndviz", "ndvi", "evi", "ndmi", "ndwi", "ndsi", "nbr"]],
+    ["Masks & quality", ["scl", "cloud", "terrain"]],
+    ["BETA", ["swir", "savi", "urban", "geo", "aot", "nddi", "nddichg"]]] },
   AGRICULTURE: { name: "Agriculture", beta: false, veg: "lnf:a.dw.dp.r.o.dk.g.s.h.u.so.v", groups: [
-    ["Layers", ["true", "ndvi", "evi", "ndre", "mtvi2"]]] },
-  DROUGHT: { name: "Drought", beta: false, groups: [
-    ["Layers", ["true", "ndvi", "evi", "ndmi", "mstress", "vhi", "vhiveg", "ndvidiff", "ndvidiff2", "ndvidiff22", "ndvidiff23", "ndviz", "discoch", "nddi", "nddichg", "analyst"]]] },
-  DROUGHT2026: { name: "Drought 2026", beta: false, highlights: HIGHLIGHTS.drought2026, groups: [] },
+    ["Layers", ["true", "ndvi", "evi", "ndre", "mtvi2", "barren", "agri", "mstress"]]] },
   FOREST: { name: "Forest", beta: false, veg: "forest", groups: [
-    ["Layers", ["true", "ndvi", "evi", "vhi", "vhidef", "vhiext", "ndvidiff", "ndvidiff2", "ndvidiff22", "ndvidiff23", "ndviz", "discoch", "analyst", "nbr", "ndmi", "fdc"]]] },
+    ["Layers", ["true", "vhi", "ndvidiff", "ndviz", "ndvi", "evi", "ndmi", "nbr", "analyst", "discoch", "vhidef", "vhiext", "ndvidiff2", "ndvidiff22", "ndvidiff23", "fdc"]]] },
+  DROUGHT2026: { name: "Drought 2026", beta: false, highlights: HIGHLIGHTS.drought2026, groups: [] },
 };
 const MASK_DEFAULTS = {
   "agri": { cloud: true, shadow: true, terrain: true },
@@ -3776,6 +3775,8 @@ const MASK_DEFAULTS = {
    highlights only, as Drought 2026, keeps its stories' layer, so links and the pull-down stay in it). */
 const groupLayers = id => CONFIGS[id].groups.flatMap(g => g[1]);
 const cfgLayers = id => [...new Set(groupLayers(id).concat((CONFIGS[id].highlights || []).map(h => h.layer)))];
+/* Configurations that no longer exist; old links that name them open without a warning (Drought, issue #85). */
+const RETIRED_CONFIGS = ["DROUGHT"];
 
 /* Which layers this build offers. The configurations are the only place a layer is offered, and the
    production build is generated without the ones that are not verified yet (tools/build-catalog.py),
@@ -9328,12 +9329,13 @@ function readUrl() {
   if (isFinite(cc)) state.cc = clamp(Math.round(cc), 0, 100);
   const th = (q.get("themeId") || "").toUpperCase().replace(/-/g, "");
   /* A layer or configuration of the link may be unknown (an old link) or not offered in this build
-     (a beta layer on production). Both fall back to the default view, but say so. */
+     (a beta layer on production). Both fall back to the default view, but say so. A configuration that was
+     dissolved (RETIRED_CONFIGS) falls back without a word: its layer opens in the first configuration with it. */
   const wantL = q.get("layerId") || "", wantT = th;
   const haveL = Object.hasOwn(LAYER, wantL) && isPublished(LAYER[wantL]);
   const haveT = Object.hasOwn(CONFIGS, wantT);
   if (wantL && !haveL) warnUnavailable(() => t("linkbar.layer", "The layer “{{id}}” of this link", { id: wantL }));
-  if (wantT && !haveT) warnUnavailable(() => t("linkbar.configuration", "The configuration “{{id}}” of this link", { id: wantT }));
+  if (wantT && !haveT && !RETIRED_CONFIGS.includes(wantT)) warnUnavailable(() => t("linkbar.configuration", "The configuration “{{id}}” of this link", { id: wantT }));
   if (haveL) currentRec = LAYER[wantL];
   else if (haveT) currentRec = LAYER[cfgLayers(wantT)[0]];
   configId = haveT && cfgLayers(wantT).includes(currentRec.id) ? wantT : configOf(currentRec.id);

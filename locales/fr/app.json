@@ -124,7 +124,6 @@
   "configurations": {
     "AGRICULTURE": "Agriculture",
     "DEFAULT": "Par défaut",
-    "DROUGHT": "Sécheresse",
     "DROUGHT2026": "Sécheresse 2026",
     "FOREST": "Forêt"
   },
@@ -403,6 +402,7 @@
     "wmsWmts": "WMS / WMTS :"
   },
   "groups": {
+    "beta": "BETA",
     "composites": "Composites",
     "indices": "Indices",
     "layers": "Couches",

@@ -339,21 +339,23 @@ The swissEO Browser therefore always uses the physical reflectance.
 - **Configurations**: as the themes of the Copernicus Browser, the *Configuration* pull-down lists the
   layers for a task; each layer keeps its own data source, and the calendar shows the dates of the
   selected layer's source:
-  - *Default*: composites (true color, false color, urban, Highlight Optimized Natural Color, SWIR, agriculture, geology,
-    Barren Soil), indices (NDVI,
-    NDWI, moisture index, NDSI, NBR, AOT, SAVI, **swissEO VHI** forest and vegetation, **swissEO NDVIdiff**),
-    masks & quality (scene classification, cloud mask, terrain);
+  - *Default*: composites (true color, false color, Highlight Optimized Natural Color), indices (**swissEO VHI**
+    vegetation, **swissEO NDVIdiff**, swissEO NDVIz, NDVI, EVI, moisture index, NDWI, NDSI, NBR), masks & quality
+    (scene classification, cloud mask, terrain) and, apart in the group *BETA* (integration only), SWIR, SAVI,
+    false color (urban), geology, AOT, NDDI and NDDI change vs. the previous year;
   - *Agriculture* ([#52](https://github.com/swisstopo/topo-swisseobrowser/issues/52)): true color (TCI) and the
     indices Agroscope recommends for crops, NDVI, EVI, **NDRE** (red edge, B05 and B08) and **MTVI2** (B03, B04,
-    B08), masked by default to the farmland of the BLW Nutzungsflächen (every category but forest,
-    `lnf:a.dw.dp.r.o.dk.g.s.h.u.so.v`);
-  - *Drought*: true color (TCI), NDVI, EVI, moisture index, Moisture Stress, swissEO VHI forest / vegetation, swissEO NDVIdiff,
-    **swissEO NDVIdiff v200 BETA**, **swissEO NDVIdiff v200_MVC BETA**, **swissEO NDVIdiff v200_Median BETA**, swissEO NDVIz, **DiscoCH probability of leaf discoloration** (BETA), NDDI, NDDI change vs. the previous year and the NDVI difference to a reference date;
-  - *Drought 2026*: only the **highlights** (no layer list); each story opens the true color of its two dates;
-  - *Forest*: true color (TCI), NDVI, EVI, swissEO VHI forest, **VHI cumulative deficit**, **VHI days in extreme
-    stress**, swissEO NDVIdiff, swissEO NDVIdiff v200 BETA, swissEO NDVIdiff v200_MVC BETA and _Median BETA, swissEO NDVIz,
-    DiscoCH probability of leaf discoloration (BETA), NDVI difference to a reference date, Normalized Burn
-    Ratio, moisture index and the **Forest Disturbance Classification**.
+    B08), then Barren Soil, agriculture and Moisture Stress (BETA), masked by default to the farmland of the BLW
+    Nutzungsflächen (every category but forest, `lnf:a.dw.dp.r.o.dk.g.s.h.u.so.v`);
+  - *Forest*: true color (TCI), swissEO VHI forest, swissEO NDVIdiff, swissEO NDVIz, NDVI, EVI, moisture index,
+    Normalized Burn Ratio, then, as BETA, the NDVI difference to a reference date, **DiscoCH probability of leaf
+    discoloration**, **VHI cumulative deficit**, **VHI days in extreme stress**, **swissEO NDVIdiff v200 BETA**,
+    v200_MVC BETA and v200_Median BETA and the **Forest Disturbance Classification**;
+  - *Drought 2026*: only the **highlights** (no layer list); each story opens the true color of its two dates.
+
+  The former configuration *Drought* was dissolved into these three
+  ([#85](https://github.com/swisstopo/topo-swisseobrowser/issues/85)); a link with `themeId=DROUGHT` opens its layer
+  in the first configuration that has it, without a warning.
 - **Highlights** (*Drought 2026*): story cards as in the Copernicus Browser (live thumbnail, title,
   dates, chevron). Clicking a card opens it on the map (the place at a fixed resolution and the TCI of the
   two dates as a split at 50 %, earlier date left, with a swipe handle) and the card turns blue; clicking
@@ -874,42 +876,42 @@ the copy next to the page when it is served from the repository, otherwise (for 
 the README of `main` on GitHub.
 
 <!-- verification:start -->
-- [x] `true`: True color *(Default, Agriculture, Drought, Forest)*
+- [x] `true`: True color *(Default, Agriculture, Forest)*
 - [x] `nir`: False color *(Default)*
-- [x] `urban`: False color (urban) *(Default)*
-- [x] `swir`: SWIR *(Default)*
-- [ ] `agri`: Agriculture *(Default)*
+- [ ] `urban`: False color (urban) *(Default)*
+- [ ] `swir`: SWIR *(Default)*
+- [ ] `agri`: Agriculture *(Agriculture)*
 - [ ] `geo`: Geology 12, 8, 2 *(Default)*
-- [x] `ndvi`: NDVI *(Default, Agriculture, Drought, Forest)*
+- [x] `ndvi`: NDVI *(Default, Agriculture, Forest)*
 - [x] `ndwi`: NDWI *(Default)*
-- [x] `ndmi`: Moisture index *(Default, Drought, Forest)*
+- [x] `ndmi`: Moisture index *(Default, Forest)*
 - [x] `ndsi`: NDSI *(Default)*
 - [x] `nbr`: Normalized Burn Ratio (NBR) *(Default, Forest)*
 - [ ] `aot`: Aerosol optical thickness *(Default)*
 - [x] `scl`: Scene classification map *(Default)*
 - [x] `cloud`: Cloud mask *(Default)*
 - [x] `terrain`: Terrain / solar incidence *(Default)*
-- [x] `vhi`: swissEO VHI forest *(Default, Drought, Forest)*
-- [x] `vhiveg`: swissEO VHI vegetation *(Default, Drought)*
-- [x] `evi`: EVI *(Agriculture, Drought, Forest)*
-- [x] `savi`: SAVI *(Default)*
-- [ ] `ndre`: NDRE *(Agriculture)*
-- [ ] `mtvi2`: MTVI2 *(Agriculture)*
-- [x] `barren`: Barren Soil *(Default)*
-- [ ] `mstress`: Moisture Stress *(Drought)*
+- [x] `vhi`: swissEO VHI forest *(Forest)*
+- [x] `vhiveg`: swissEO VHI vegetation *(Default)*
+- [x] `evi`: EVI *(Default, Agriculture, Forest)*
+- [ ] `savi`: SAVI *(Default)*
+- [x] `ndre`: NDRE *(Agriculture)*
+- [x] `mtvi2`: MTVI2 *(Agriculture)*
+- [ ] `barren`: Barren Soil *(Agriculture)*
+- [ ] `mstress`: Moisture Stress *(Agriculture)*
 - [x] `hon`: Highlight Optimized Natural Color *(Default)*
-- [x] `ndvidiff`: swissEO NDVIdiff *(Default, Drought, Forest)*
-- [x] `ndviz`: swissEO NDVIz *(Drought, Forest)*
-- [ ] `ndvidiff2`: swissEO NDVIdiff v200 BETA *(Drought, Forest)*
-- [ ] `discoch`: DiscoCH probability of leaf discoloration *(Drought, Forest)*
-- [x] `vhidef`: VHI cumulative deficit *(Forest)*, checked by FOEN
-- [x] `vhiext`: VHI days in extreme stress *(Forest)*, checked by FOEN
+- [x] `ndvidiff`: swissEO NDVIdiff *(Default, Forest)*
+- [x] `ndviz`: swissEO NDVIz *(Default, Forest)*
+- [ ] `ndvidiff2`: swissEO NDVIdiff v200 BETA *(Forest)*
+- [ ] `discoch`: DiscoCH probability of leaf discoloration *(Forest)*
+- [ ] `vhidef`: VHI cumulative deficit *(Forest)*
+- [ ] `vhiext`: VHI days in extreme stress *(Forest)*
 - [ ] `fdc`: Forest Disturbance Classification *(Forest)*
-- [ ] `nddi`: NDDI *(Drought)*
-- [ ] `nddichg`: NDDI change vs. previous year *(Drought)*
-- [x] `analyst`: NDVI difference to a reference date *(Drought, Forest)*
-- [ ] `ndvidiff22`: swissEO NDVIdiff v200_MVC BETA *(Drought, Forest)*
-- [ ] `ndvidiff23`: swissEO NDVIdiff v200_Median BETA *(Drought, Forest)*
+- [ ] `nddi`: NDDI *(Default)*
+- [ ] `nddichg`: NDDI change vs. previous year *(Default)*
+- [ ] `analyst`: NDVI difference to a reference date *(Forest)*
+- [ ] `ndvidiff22`: swissEO NDVIdiff v200_MVC BETA *(Forest)*
+- [ ] `ndvidiff23`: swissEO NDVIdiff v200_Median BETA *(Forest)*
 <!-- verification:end -->
 
 ### Limits of the browser
@@ -1261,7 +1263,7 @@ Parameter names follow the Copernicus Browser where an equivalent exists.
 | `cloudCoverage` | `30` | Maximum cloud coverage in % |
 | `layerMenu` | `open` | The menu of the active layer is open (default: closed) |
 | `showLayer` | `false` | The active layer is hidden, only the background map is shown |
-| `themeId` | `DROUGHT` | Configuration: `DEFAULT`, `AGRICULTURE`, `DROUGHT`, `DROUGHT2026`, `FOREST` (when missing or not containing the layer, the first configuration with the layer is used) |
+| `themeId` | `FOREST` | Configuration: `DEFAULT`, `AGRICULTURE`, `FOREST`, `DROUGHT2026` (when missing or not containing the layer, the first configuration with the layer is used; the former `DROUGHT` does so without a warning) |
 | `layerId` | `ndvi` | `true`, `nir`, `urban`, `swir`, `agri`, `geo`, `barren`, `hon`, `ndvi`, `ndwi`, `ndmi`, `ndsi`, `nbr`, `aot`, `evi`, `savi`, `ndre`, `mtvi2`, `mstress`, `nddi`, `nddichg`, `analyst`, `fdc`, `scl`, `cloud`, `terrain` (S2-SR); `vhi`, `vhiveg` (VHI); `vhidef`, `vhiext` (VHI season sums); `ndvidiff`, `ndvidiff2` (v200 BETA), `ndvidiff22`, `ndvidiff23` (v200_MVC / _Median BETA, computed in the page), `ndviz`; `discoch` (WSL, BETA) |
 | `valueRange` | `[0,0.9]` | Colour-scale min/max of index and continuous layers |
 | `threshold` | `0.5` | NDSI snow threshold (default 0.42; above it snow is shown in blue, otherwise true colour, as in the Copernicus Browser); NDVI difference to a reference date change threshold (default −0.08) |

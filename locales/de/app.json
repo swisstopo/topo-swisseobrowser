@@ -122,7 +122,6 @@
   "configurations": {
     "AGRICULTURE": "Landwirtschaft",
     "DEFAULT": "Standard",
-    "DROUGHT": "Trockenheit",
     "DROUGHT2026": "Trockenheit 2026",
     "FOREST": "Wald"
   },
@@ -399,6 +398,7 @@
     "wmsWmts": "WMS / WMTS:"
   },
   "groups": {
+    "beta": "BETA",
     "composites": "Komposite",
     "indices": "Indizes",
     "layers": "Ebenen",
