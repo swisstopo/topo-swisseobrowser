@@ -173,7 +173,7 @@
     "box1": "<b>Was bedeutet BETA?</b> Ein rotes <span class=\"beta\" style=\"margin:0\">BETA</span> hinter einem Ebenennamen bedeutet, dass diese Ebene noch nicht vertieft geprüft wurde. Ihre Werte können falsch sein. Ebenen ohne das Label sind geprüft.",
     "cap1": "<b>Abb. 4</b> NDVI im Seeland am 13. August 2026, mit geöffnetem Ebenenmenü (Beschreibung, Legende und Farbskala).",
     "img1": "Die NDVI-Ebene mit geöffnetem Menü: Beschreibung, Legende und Masken",
-    "li1": "Wählen Sie im Ausklappmenü eine <b>Konfiguration</b>: <i>Standard</i> (alle allgemeinen Ebenen), <i>Landwirtschaft</i>, <i>Wald</i> oder <i>Trockenheit 2026</i> (mit Geschichten).",
+    "li1": "Wählen Sie im Ausklappmenü eine <b>Konfiguration</b>: <i>Standard</i> (alle allgemeinen Ebenen), <i>Landwirtschaft</i>, <i>Wald</i> oder, unter der Linie <i>Ereignisse</i>, <i>Trockenheit 2026</i> (mit Geschichten).",
     "li2": "Klicken Sie in der Liste auf eine Ebene. Sie erscheint auf der Karte und erhält ein Häkchen. Ein weiterer Klick blendet sie aus.",
     "li3": "Öffnen Sie das Ebenenmenü mit dem Pfeil <span class=\"key\">⌄</span> an der aktiven Ebene: Sie erhalten eine Beschreibung, die Legende und die Einstellungen.",
     "p1": "Eine <b>Ebene</b> ist eine Art, die Daten anzusehen. <i>Echtfarben</i> zeigt die Landschaft so, wie Ihre Augen sie sehen würden. Andere Ebenen machen sichtbar, was das Auge nicht sieht: <i>Falschfarben</i> zeigt gesunde Vegetation leuchtend rot, der <i>NDVI</i> zeigt, wie grün und vital Pflanzen sind, der <i>Feuchtigkeitsindex</i> zeigt Wasserstress.",

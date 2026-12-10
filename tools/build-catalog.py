@@ -223,6 +223,8 @@ def configs_block(configs, layers):
     for c in configs:
         head = '  {}: {{ name: {}, beta: {}'.format(c["key"], json.dumps(c["name"]),
                                                     "true" if c.get("beta") else "false")
+        if c.get("section"):              # a line above it in the pull-down (configurations.yaml)
+            head += ", section: " + json.dumps(c["section"])
         if c.get("highlights"):
             head += ", highlights: HIGHLIGHTS." + c["highlights"]
         if (c.get("masks") or {}).get("vegetation"):

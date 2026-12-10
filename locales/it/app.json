@@ -1047,6 +1047,9 @@
     "yDef": "media Σ(40 − VHI)",
     "yExt": "giorni medi VHI < 10"
   },
+  "sections": {
+    "events": "Eventi"
+  },
   "series": {
     "aoiChanged": "L'area di interesse è cambiata: Calcola legge di nuovo la serie temporale.",
     "badRange": "Scegli un intervallo di date valido.",

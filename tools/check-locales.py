@@ -198,6 +198,9 @@ def from_data(html, where):
         title = js_string(m.group(1))
         if title:
             add(out, "groups." + slug(title), title, where)
+    # the section lines of the pull-down (section: "Events")
+    for m in re.finditer(r'^  [A-Z0-9]+: \{ [^\n]*?section: ' + STR, cfg, re.M):
+        add(out, "sections." + slug(js_string(m.group(1))), js_string(m.group(1)), where)
     # class labels, by their code
     for name, key in (("P_SCL", "scl"), ("P_CLOUD", "cloud"), ("FDC_PALETTE", "fdc")):
         for m in re.finditer(r"(\d+)\s*:\s*\[\s*" + STR, block(html, r"^const " + name + r" = \{", r"\};")):

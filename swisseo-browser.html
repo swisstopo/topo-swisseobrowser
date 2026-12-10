@@ -3746,7 +3746,7 @@ const CONFIGS = {
     ["Layers", ["true", "ndvi", "evi", "ndre", "mtvi2", "barren", "agri", "mstress"]]] },
   FOREST: { name: "Forest", beta: false, veg: "forest", groups: [
     ["Layers", ["true", "vhi", "ndvidiff", "ndviz", "ndvi", "evi", "ndmi", "nbr", "analyst", "discoch", "vhidef", "vhiext", "ndvidiff2", "ndvidiff22", "ndvidiff23", "fdc"]]] },
-  DROUGHT2026: { name: "Drought 2026", beta: false, highlights: HIGHLIGHTS.drought2026, groups: [] },
+  DROUGHT2026: { name: "Drought 2026", beta: false, section: "Events", highlights: HIGHLIGHTS.drought2026, groups: [] },
 };
 const MASK_DEFAULTS = {
   "agri": { cloud: true, shadow: true, terrain: true },
@@ -6367,14 +6367,20 @@ $("#dcLayers").onclick = () => showView("layers");
 /* Configuration pull-down, as the themes of the Copernicus Browser: each lists the layers for a task. */
 const lastLayer = {};              // configuration -> last selected layer
 /* A configuration marked beta in the catalogue is only offered on integration; the pull-down says so,
-   because an <option> cannot carry the styled label the layers use. */
+   because an <option> cannot carry the styled label the layers use. A configuration with a section (Events,
+   issue #84) gets a line "----- Events -----" above it that cannot be chosen. */
 function fillCfgSel() {
   const keep = $("#cfgSel").value;
-  $("#cfgSel").replaceChildren(...Object.keys(CONFIGS).map(k => {
-    const o = document.createElement("option");
+  $("#cfgSel").replaceChildren(...Object.keys(CONFIGS).flatMap(k => {
+    const o = document.createElement("option"), sec = CONFIGS[k].section;
     o.value = k;
     o.textContent = t("configurations." + k, CONFIGS[k].name) + (CONFIGS[k].beta ? " (BETA)" : "");
-    return o;
+    if (!sec) return [o];
+    const line = document.createElement("option");
+    line.value = "";
+    line.disabled = true;
+    line.textContent = "----- " + t("sections." + groupSlug(sec), sec) + " -----";
+    return [line, o];
   }));
   if (keep) $("#cfgSel").value = keep;
 }

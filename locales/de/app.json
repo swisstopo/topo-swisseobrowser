@@ -1038,6 +1038,9 @@
     "yDef": "Mittel Σ(40 − VHI)",
     "yExt": "mittlere Tage VHI < 10"
   },
+  "sections": {
+    "events": "Ereignisse"
+  },
   "series": {
     "aoiChanged": "Das Interessengebiet hat sich geändert: Berechnen liest die Zeitreihe neu.",
     "badRange": "Wählen Sie einen gültigen Datumsbereich.",

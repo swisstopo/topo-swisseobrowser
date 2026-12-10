@@ -173,7 +173,7 @@
     "box1": "<b>Che cosa significa BETA?</b> Un <span class=\"beta\" style=\"margin:0\">BETA</span> rosso dopo il nome di un livello significa che questo livello non è ancora stato verificato a fondo. I suoi valori possono essere errati. I livelli senza l'etichetta sono verificati.",
     "cap1": "<b>Fig. 4</b> NDVI nel Seeland il 13 agosto 2026, con il menu del livello aperto (descrizione, legenda e scala dei colori).",
     "img1": "Il livello NDVI con il menu aperto: descrizione, legenda e maschere",
-    "li1": "Scegli una <b>configurazione</b> nel menu a discesa: <i>Predefinita</i> (tutti i livelli generali), <i>Agricoltura</i>, <i>Bosco</i> o <i>Siccità 2026</i> (con storie).",
+    "li1": "Scegli una <b>configurazione</b> nel menu a discesa: <i>Predefinita</i> (tutti i livelli generali), <i>Agricoltura</i>, <i>Bosco</i> o, sotto la linea <i>Eventi</i>, <i>Siccità 2026</i> (con storie).",
     "li2": "Clicca su un livello nell'elenco. Compare sulla mappa e riceve un segno di spunta. Un nuovo clic lo nasconde.",
     "li3": "Apri il menu del livello con la freccia <span class=\"key\">⌄</span> sul livello attivo: ottieni una descrizione, la legenda e le impostazioni.",
     "p1": "Un <b>livello</b> è un modo di guardare i dati. <i>Colori naturali</i> mostra il paesaggio come lo vedrebbero i tuoi occhi. Altri livelli rendono visibile ciò che l'occhio non vede: <i>Falsi colori</i> mostra la vegetazione sana in rosso acceso, l'<i>NDVI</i> mostra quanto le piante sono verdi e vitali, l'<i>Indice di umidità</i> mostra lo stress idrico.",

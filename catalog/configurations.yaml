@@ -11,6 +11,9 @@
 #                starts with the habitat map (masks.vegetation forest or vegetation in catalog/layers.yaml),
 #                e.g. the forest in Forest or the BLW Nutzungsflaechen without forest in Agriculture; a layer
 #                with a specific mask (tlm for analyst) keeps it
+#   section      a line "----- <section> -----" above this configuration in the pull-down, which cannot be
+#                chosen, e.g. "Events" above the configurations with highlights (issue #84); it goes away
+#                with its configuration where that is not offered
 #
 # The key is also the themeId of a permalink (upper case, no dashes). tools/build-catalog.py
 # writes this into the page; never edit the generated block there by hand.
@@ -53,6 +56,7 @@ configurations:
   - key: DROUGHT2026
     name: "Drought 2026"
     beta: false
+    section: "Events"
     highlights: drought2026
     # only the highlights: each story opens its own layer (true colour), so no layer list
     groups: []

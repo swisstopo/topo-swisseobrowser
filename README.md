@@ -351,7 +351,9 @@ The swissEO Browser therefore always uses the physical reflectance.
     Normalized Burn Ratio, then, as BETA, the NDVI difference to a reference date, **DiscoCH probability of leaf
     discoloration**, **VHI cumulative deficit**, **VHI days in extreme stress**, **swissEO NDVIdiff v200 BETA**,
     v200_MVC BETA and v200_Median BETA and the **Forest Disturbance Classification**;
-  - *Drought 2026*: only the **highlights** (no layer list); each story opens the true color of its two dates.
+  - *Drought 2026*: only the **highlights** (no layer list); each story opens the true color of its two dates. Such
+    events stand below the line `----- Events -----`, which cannot be chosen
+    ([#84](https://github.com/swisstopo/topo-swisseobrowser/issues/84); `section` in `catalog/configurations.yaml`).
 
   The former configuration *Drought* was dissolved into these three
   ([#85](https://github.com/swisstopo/topo-swisseobrowser/issues/85)); a link with `themeId=DROUGHT` opens its layer

@@ -1038,6 +1038,9 @@
     "yDef": "mean Σ(40 − VHI)",
     "yExt": "mean days VHI < 10"
   },
+  "sections": {
+    "events": "Events"
+  },
   "series": {
     "aoiChanged": "The area of interest has changed: press Compute to read the time series again.",
     "badRange": "Choose a valid date range.",

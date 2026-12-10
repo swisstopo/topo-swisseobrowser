@@ -173,7 +173,7 @@
     "box1": "<b>Que signifie BETA ?</b> Un <span class=\"beta\" style=\"margin:0\">BETA</span> rouge derrière le nom d'une couche signifie que cette couche n'a pas encore été vérifiée en profondeur. Ses valeurs peuvent être fausses. Les couches sans l'étiquette ont été vérifiées.",
     "cap1": "<b>Fig. 4</b> NDVI dans le Seeland le 13 août 2026, avec le menu de la couche ouvert (description, légende et échelle de couleurs).",
     "img1": "La couche NDVI avec son menu ouvert : description, légende et masques",
-    "li1": "Choisissez une <b>configuration</b> dans la liste déroulante : <i>Par défaut</i> (toutes les couches générales), <i>Agriculture</i>, <i>Forêt</i> ou <i>Sécheresse 2026</i> (avec des récits).",
+    "li1": "Choisissez une <b>configuration</b> dans la liste déroulante : <i>Par défaut</i> (toutes les couches générales), <i>Agriculture</i>, <i>Forêt</i> ou, sous la ligne <i>Événements</i>, <i>Sécheresse 2026</i> (avec des récits).",
     "li2": "Cliquez sur une couche dans la liste. Elle apparaît sur la carte et reçoit une coche. Un nouveau clic la masque.",
     "li3": "Ouvrez le menu de la couche avec le chevron <span class=\"key\">⌄</span> de la couche active : vous obtenez une description, la légende et les réglages.",
     "p1": "Une <b>couche</b> est une façon de regarder les données. <i>Couleurs naturelles</i> montre le paysage tel que vos yeux le verraient. D'autres couches rendent visible ce que l'œil ne voit pas : <i>Fausses couleurs</i> montre la végétation saine en rouge vif, le <i>NDVI</i> montre à quel point les plantes sont vertes et vitales, l'<i>Indice d'humidité</i> montre le stress hydrique.",

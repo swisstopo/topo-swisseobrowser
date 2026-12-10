@@ -173,7 +173,7 @@
     "box1": "<b>What does BETA mean?</b> A red <span class=\"beta\" style=\"margin:0\">BETA</span> behind a layer name means that this layer has not yet been checked in depth. Its values may be wrong. Layers without the label have been verified.",
     "cap1": "<b>Fig. 4</b> NDVI in the Seeland on 13 August 2026, with the layer menu open (description, legend and colour scale).",
     "img1": "The NDVI layer with its menu open: description, legend and masks",
-    "li1": "Pick a <b>Configuration</b> in the pull-down: <i>Default</i> (all general layers), <i>Agriculture</i>, <i>Forest</i> or <i>Drought 2026</i> (with stories).",
+    "li1": "Pick a <b>Configuration</b> in the pull-down: <i>Default</i> (all general layers), <i>Agriculture</i>, <i>Forest</i> or, below the line <i>Events</i>, <i>Drought 2026</i> (with stories).",
     "li2": "Click a layer in the list. It appears on the map and gets a check mark. Clicking it again hides it.",
     "li3": "Open the layer menu with the chevron <span class=\"key\">⌄</span> on the active layer: you get a description, the legend and the settings.",
     "p1": "A <b>layer</b> is one way of looking at the data. <i>True color</i> shows the landscape as your eyes would see it. Other layers make things visible that the eye does not see: <i>False color</i> shows healthy vegetation in bright red, the <i>NDVI</i> shows how green and vital plants are, the <i>Moisture index</i> shows water stress.",
