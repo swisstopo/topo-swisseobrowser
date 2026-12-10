@@ -3156,8 +3156,21 @@ const rgbCss = c => "rgb(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + M
 const hx = v => [(v >> 16) & 255, (v >> 8) & 255, v & 255];
 const rampHex = stops => ramp(stops.map(s => [s[0], hx(s[1])]));
 
-/* NDVI: EO Browser ramp, verbatim */
+/* NDVI: from 0 to 1 batlowW of Fabio Crameri's Scientific colour maps (v8, MIT licence; Crameri, F. (2018),
+   Scientific colour maps, Zenodo, doi:10.5281/zenodo.1243862), reversed (white at 0, dark blue at 1) and sampled
+   every 0.05 from its 256-entry table; below 0 the grey of the EO Browser ramp. The green EO Browser ramp
+   saturated above 0.6, so forest looked uniformly dark green (issue #89). */
 const R_NDVI = rampHex([
+  [-0.5, 0x0c0c0c], [-0.2, 0xbfbfbf], [-0.1, 0xdbdbdb],
+  [0, 0xfffefe], [0.05, 0xffefee], [0.1, 0xffdddb], [0.15, 0xfcc6bf], [0.2, 0xf3b49e],
+  [0.25, 0xe7ab84], [0.3, 0xdaa66b], [0.35, 0xcaa152], [0.4, 0xb1993a], [0.45, 0x968f32],
+  [0.5, 0x7e8737], [0.55, 0x687f41], [0.6, 0x53784c], [0.65, 0x3f7056], [0.7, 0x2e695d],
+  [0.75, 0x205f61], [0.8, 0x175462], [0.85, 0x124861], [0.9, 0x0f3c5f], [0.95, 0x0b2d5d],
+  [1, 0x011959]
+]);
+
+/* NDRE and MTVI2: the NDVI ramp of the EO Browser, verbatim (as approved by Agroscope, issue #82) */
+const R_GREEN = rampHex([
   [-0.5, 0x0c0c0c], [-0.2, 0xbfbfbf], [-0.1, 0xdbdbdb], [0, 0xeaeaea],
   [0.025, 0xfff9cc], [0.05, 0xede8b5], [0.075, 0xddd89b], [0.1, 0xccc682],
   [0.125, 0xbcb76b], [0.15, 0xafc160], [0.175, 0xa3cc59], [0.2, 0x91bf51],
@@ -3388,7 +3401,7 @@ const LAYERS = [
 
   /* ---- indices ---- */
   { id:"ndvi", group:"Indices", name:"NDVI", type:"index", source:"s2", bands:["b08","b04"], ramp:R_NDVI,
-    min:-0.5, max:1, lim:[-1, 1], icon:"leaf", sw:"linear-gradient(135deg,#ccc682,#306d1c)", fg:"#f2f7ea",
+    min:-0.5, max:1, lim:[-1, 1], icon:"leaf", sw:"linear-gradient(135deg,#daa66b,#205f61)", fg:"#f7f2ea",
     sub:"Based on a combination of bands (B8 - B4)/(B8 + B4)",
     desc:"Normalised difference vegetation index: greenness and biomass.",
     formula:"NDVI = (ρ(B08) − ρ(B04)) / (ρ(B08) + ρ(B04))", fn:nd },
@@ -3481,13 +3494,13 @@ const LAYERS = [
 
   /* Issue #52: the red-edge and chlorophyll indices Agroscope recommends for crops, next to NDVI and EVI. B05 is a
      20 m band, read onto the same grid as B08 like every 20 m band. */
-  { id:"ndre", group:"Indices", name:"NDRE", type:"index", source:"s2", bands:["b08","b05"], ramp:R_NDVI,
+  { id:"ndre", group:"Indices", name:"NDRE", type:"index", source:"s2", bands:["b08","b05"], ramp:R_GREEN,
     min:-0.2, max:0.6, lim:[-1, 1], icon:"leaf", sw:"linear-gradient(135deg,#ddd89b,#0f540a)", fg:"#f2f7ea",
     sub:"Normalized Difference Red Edge (B8 - B5)/(B8 + B5)",
     desc:"Red-edge index: chlorophyll and nitrogen status of crops; saturates later than NDVI in dense canopies.",
     formula:"NDRE = (ρ(B08) − ρ(B05)) / (ρ(B08) + ρ(B05))\nB05 (red edge, 705 nm) has 20 m pixels; B08 (NIR, 842 nm) 10 m", fn:nd },
 
-  { id:"mtvi2", group:"Indices", name:"MTVI2", type:"index", source:"s2", bands:["b08","b04","b03"], ramp:R_NDVI,
+  { id:"mtvi2", group:"Indices", name:"MTVI2", type:"index", source:"s2", bands:["b08","b04","b03"], ramp:R_GREEN,
     min:-0.2, max:0.8, lim:[-1, 1], icon:"crop", sw:"linear-gradient(135deg,#fff9cc,#216011)", fg:"#1d2410",
     sub:"Modified Triangular Vegetation Index 2 (B3, B4, B8)",
     desc:"Green leaf area index of crops, little affected by the leaf chlorophyll content.",
@@ -3633,8 +3646,8 @@ const COP_META = {
     cop: "# Agriculture composite\n\nThis composite uses short-wave infrared, near-infrared and blue bands to monitor crop health (a band is a region of the electromagnetic spectrum; a satellite sensor can image Earth in different bands). Both short-wave and near infrared bands are particularly good at highlighting dense vegetation, which appears dark green in the composite. Crops appear in a vibrant green and bare earth appears magenta.\n\n\n\nMore info [here](https://eo.belspo.be/en/colour-composites) and [here.](https://gisgeography.com/sentinel-2-bands-combinations/)" },
   geo: { name: "Geology 12, 8, 2", sub: "Based on bands B12, B8, B2", thumb: "GEOLOGY-18f7c3-3_GEOLOGY-12-8-2.png",
     cop: "# Geology 12, 8, 2 composite\n\nThis composite uses short-wave infrared (SWIR) band 12 to differentiate among different rock types (a band is a region of the electromagnetic spectrum; a satellite sensor can image Earth in different bands). Each rock and mineral type reflects short-wave infrared light differently, making it possible to map out geology by comparing reflected SWIR light. Near infrared (NIR) band 8 highlights vegetation and band 2 detects moisture, both contributing to differentiation of ground materials. The composite is useful for finding geological formations and features (e.g. faults, fractures), lithology (e.g. granite, basalt, etc.) and mining applications.\n\n\n\nMore info [here.](https://www.euspaceimaging.com/wp-content/uploads/2018/06/EUSI-SWIR.pdf)" },
-  ndvi: { name: "NDVI", sub: "Based on a combination of bands (B8 - B4)/(B8 + B4)", thumb: "DEFAULT-THEME-a91f72-3_NDVI.png",
-    cop: "# Normalized Difference Vegetation Index (NDVI)\n\nThe normalized difference vegetation index is a simple, but effective index for quantifying green vegetation. It is a measure of the state of vegetation health based on how plants reflect light at certain wavelengths. The value range of the NDVI is -1 to 1. Negative values of NDVI (values approaching -1) correspond to water. Values close to zero (-0.1to 0.1) generally correspond to barren areas of rock, sand, or snow. Low, positive values represent shrub and grassland (approximately 0.2 to 0.4), while high values indicate temperate and tropical rainforests (values approaching 1).\n\nMore info [here](https://custom-scripts.sentinel-hub.com/sentinel-2/ndvi/)." },
+  ndvi: { name: "NDVI", sub: "Based on a combination of bands (B8 - B4)/(B8 + B4)", thumb: "swisseo-ndvi.png",
+    cop: "# Normalized Difference Vegetation Index (NDVI)\n\nThe normalized difference vegetation index is a simple, but effective index for quantifying green vegetation. It is a measure of the state of vegetation health based on how plants reflect light at certain wavelengths. The value range of the NDVI is -1 to 1. Negative values of NDVI (values approaching -1) correspond to water. Values close to zero (-0.1to 0.1) generally correspond to barren areas of rock, sand, or snow. Low, positive values represent shrub and grassland (approximately 0.2 to 0.4), while high values indicate temperate and tropical rainforests (values approaching 1).\n\nColours: batlowW (reversed) from Fabio Crameri's [Scientific colour maps](https://www.fabiocrameri.ch/colourmaps/), with more shades above 0.6 than the usual green ramp.\n\nMore info [here](https://custom-scripts.sentinel-hub.com/sentinel-2/ndvi/)." },
   ndmi: { name: "Moisture index", sub: "Based on a combination of bands (B8A - B11)/(B8A + B11)", thumb: "DEFAULT-THEME-a91f72-5-MOISTURE-INDEX1.png",
     cop: "# Normalized Difference Moisture Index (NDMI)\n\nThe normalized difference moisture Index (NDMI) is used to determine vegetation water content and monitor droughts. The value range of the NDMI is -1 to 1. Negative values of NDMI (values approaching -1) correspond to barren soil. Values around zero (-0.2 to 0.4) generally correspond to water stress. High, positive values represent high canopy without water stress (approximately 0.4 to 1).\n\n\n\nMore info [here.](https://custom-scripts.sentinel-hub.com/sentinel-2/ndmi/)" },
   ndwi: { name: "NDWI", sub: "Based on a combination of bands (B3 - B8)/(B3 + B8)", thumb: "DEFAULT-THEME-a91f72-7-NDWI.png",

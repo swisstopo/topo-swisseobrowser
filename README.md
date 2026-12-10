@@ -389,6 +389,10 @@ The swissEO Browser therefore always uses the physical reflectance.
   (Gitelson & Merzlyak 1994); MTVI2 = 1.5 × [1.2 × (ρ(B08) − ρ(B03)) − 2.5 × (ρ(B04) − ρ(B03))] /
   √[(2 × ρ(B08) + 1)² − (6 × ρ(B08) − 5 × √ρ(B04)) − 0.5] (Haboudane et al. 2004); both on the reflectance ρ with
   negative values set to 0, references and typical values in the layer description.
+  NDVI is drawn from 0 to 1 with batlowW of Fabio Crameri's
+  [Scientific colour maps](https://www.fabiocrameri.ch/colourmaps/), reversed (white at 0, dark blue at 1), and below 0
+  in grey: the green ramp of the EO Browser saturated above 0.6, so forest looked uniformly dark green
+  ([#89](https://github.com/swisstopo/topo-swisseobrowser/issues/89)); NDRE and MTVI2 keep that green ramp.
   VHI: forest and vegetation (WMS), and the season sums VHI cumulative deficit and VHI days in extreme stress
   (from the daily forest COGs). Layers are listed with a small raster preview as icon (the same in every configuration):
   the Copernicus Browser thumbnails, and for the swissEO-specific layers previews rendered by the page from swissEO data
@@ -397,7 +401,7 @@ The swissEO Browser therefore always uses the physical reflectance.
   layer's default settings in the configuration that offers it, pixels without data in light grey, then reduced:
   - Forest east of Brugg (2'664'200 / 1'262'700, 2.56 km, 2026-08-08): swissEO NDVIz, VHI cumulative deficit, VHI days
     in extreme stress, Forest Disturbance Classification.
-  - Open land in the Seetal (2'662'000 / 1'236'300, 2.56 km, 2026-07-04): NDRE, NDDI, NDDI change; MTVI2 likewise, with
+  - Open land in the Seetal (2'662'000 / 1'236'300, 2.56 km, 2026-07-04): NDVI, NDRE, NDDI, NDDI change; MTVI2 likewise, with
     an artificial lake (MTVI2 colours of water) so that it differs from NDRE.
   - Cloud mask: 20 km around Aarau (2'642'720 / 1'250'160), 2026-08-30. Terrain: Aletsch (2'645'000 / 1'143'000,
     2.56 km), 2026-08-13.
@@ -1350,7 +1354,8 @@ Example:
   search, Confederation logo and Swiss flag, list of external WMS / WMTS providers), [RaffiBienz/ndvi_analyst](https://github.com/RaffiBienz/ndvi_analyst) (NDVI Analyst of
   the Canton of Aargau), [Open-EO/openeo-community-examples](https://github.com/Open-EO/openeo-community-examples)
   (NDDI drought notebook), the [Waldtrockenheit dashboard](https://waldtrockenheit-dashboard.vercel.app/vhi.html)
-  (cumulative VHI deficit and days in extreme stress), [sentinel-hub/custom-scripts](https://github.com/sentinel-hub/custom-scripts)
+  (cumulative VHI deficit and days in extreme stress), the [Scientific colour maps](https://doi.org/10.5281/zenodo.1243862)
+  by Fabio Crameri (batlowW for NDVI, MIT licence), [sentinel-hub/custom-scripts](https://github.com/sentinel-hub/custom-scripts)
   (index definitions and visualisations; Forest Disturbance Classification by Joanneum Research, EvoLand); libraries [MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js),
   [proj4js](https://github.com/proj4js/proj4js), [three.js](https://github.com/mrdoob/three.js), [geotiff.js](https://github.com/geotiffjs/geotiff.js),
   [pbf](https://github.com/mapbox/pbf), [vector-tile-js](https://github.com/mapbox/vector-tile-js),
