@@ -897,8 +897,8 @@ the README of `main` on GitHub.
 - [x] `vhiveg`: swissEO VHI vegetation *(Default)*
 - [x] `evi`: EVI *(Default, Agriculture, Forest)*
 - [ ] `savi`: SAVI *(Default)*
-- [x] `ndre`: NDRE *(Agriculture)*
-- [x] `mtvi2`: MTVI2 *(Agriculture)*
+- [x] `ndre`: NDRE *(Agriculture)*, approved by Agroscope
+- [x] `mtvi2`: MTVI2 *(Agriculture)*, approved by Agroscope
 - [ ] `barren`: Barren Soil *(Agriculture)*
 - [ ] `mstress`: Moisture Stress *(Agriculture)*
 - [x] `hon`: Highlight Optimized Natural Color *(Default)*
